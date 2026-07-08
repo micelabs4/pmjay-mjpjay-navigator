@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables (relevant once/if Supabase keys are added)
+.env
+.env.local
+
+# Node (relevant only if tooling is added later — none is required to run this project)
+node_modules/
+
+# Misc build output (not currently used, kept for future-proofing)
+dist/
+build/

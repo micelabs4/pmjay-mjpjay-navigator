@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="description" content="An easy-to-use guide to help patients understand PMJAY (Ayushman Bharat) and MJPJAY health scheme eligibility, enrollment, and hospital visit readiness.">
+<title>Ayushman Sahayak — PMJAY / MJPJAY Patient Guide</title>
+
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS
+     A single source of truth for colour, spacing and type so the look can be
+     re-themed by editing values here only.
+     ========================================================================== */
+  :root {
+    /* Brand colours (Government of India digital-service palette) */
+    --color-primary-blue: #1A5FB4;
+    --color-primary-blue-dark: #12447F;
+    --color-gov-green: #138808;
+    --color-saffron: #FF9933;
+
+    /* Neutrals */
+    --color-white: #FFFFFF;
+    --color-bg: #FFFFFF;
+    --color-card-bg: #F3F5F8;
+    --color-border: #D7DCE3;
+    --color-text: #1A1A1A;
+    --color-text-secondary: #4B5563;
+    --color-text-muted: #6B7280;
+
+    /* Status colours */
+    --color-success-bg: #E8F5E9;
+    --color-success-border: #138808;
+    --color-warning-bg: #FFF4E5;
+    --color-warning-border: #E07C00;
+    --color-danger-bg: #FDECEC;
+    --color-danger-border: #B3261E;
+
+    /* Layout */
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --max-width: 480px;
+    --touch-min: 56px;
+  }
+
+  /* Respect users who have asked for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* ==========================================================================
+     RESET & BASE
+     ========================================================================== */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.3; margin: 0 0 8px; font-weight: 700; }
+  p { margin: 0 0 12px; color: var(--color-text-secondary); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: var(--color-primary-blue); }
+  img, svg { display: block; }
+
+  /* Visible only to screen readers */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* Consistent, generous keyboard focus ring everywhere */
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, label:focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ==========================================================================
+     LAYOUT SHELL
+     ========================================================================== */
+  .tricolour-strip { display: flex; height: 6px; }
+  .tricolour-strip span { flex: 1; }
+  .tricolour-strip .saffron { background: var(--color-saffron); }
+  .tricolour-strip .white   { background: var(--color-white); border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+  .tricolour-strip .green   { background: var(--color-gov-green); }
+
+  .app-shell {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  header.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 14px 16px;
+  }
+  .header-row { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-primary-blue);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-text h1 {
+    font-size: 18px; margin: 0; color: var(--color-primary-blue-dark);
+  }
+  .brand-text .tagline {
+    font-size: 12.5px; color: var(--color-text-muted); margin: 0;
+  }
+  .unofficial-tag {
+    display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 600;
+    color: var(--color-text-muted); letter-spacing: 0.02em;
+  }
+
+  .back-button {
+    display: none; /* toggled on via JS when not on home view */
+    align-items: center; gap: 6px;
+    background: none; border: none; cursor: pointer;
+    color: var(--color-primary-blue); font-size: 15px; font-weight: 600;
+    padding: 8px 4px; margin: -8px -4px 4px;
+    min-height: 40px;
+  }
+  .back-button.is-visible { display: inline-flex; }
+
+  main { flex: 1; padding: 20px 16px 8px; }
+
+  .disclaimer-banner {
+    background: #FFF8ED;
+    border: 1px solid #F1D9A8;
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #6B4E00;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 8px;
+  }
+  .disclaimer-banner .icon { flex-shrink: 0; }
+
+  footer.app-footer {
+    background: var(--color-card-bg);
+    border-top: 1px solid var(--color-border);
+    padding: 18px 16px 24px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+  footer.app-footer h3 { font-size: 13px; color: var(--color-text); margin-bottom: 6px; }
+  footer.app-footer .helpline-row { margin: 2px 0; }
+  footer.app-footer .footer-disclaimer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-muted); }
+
+  /* ==========================================================================
+     VIEWS
+     ========================================================================== */
+  .view { animation: fade-in 0.15s ease-out; }
+  .view[hidden] { display: none; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .page-heading { font-size: 22px; margin-bottom: 4px; }
+  .page-subtext { font-size: 15px; margin-bottom: 20px; }
+
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--touch-min);
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    font-size: 17px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--color-primary-blue); color: var(--color-white); }
+  .btn-primary:hover { background: var(--color-primary-blue-dark); }
+  .btn-secondary {
+    background: var(--color-white); color: var(--color-primary-blue);
+    border-color: var(--color-primary-blue);
+  }
+  .btn-outline-neutral {
+    background: var(--color-white); color: var(--color-text);
+    border-color: var(--color-border);
+  }
+  .btn-download { background: var(--color-gov-green); color: var(--color-white); }
+  .btn + .btn { margin-top: 10px; }
+
+  /* ==========================================================================
+     HOME — ACTION CARDS
+     ========================================================================== */
+  .action-card {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-left: 6px solid var(--color-primary-blue);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    min-height: 84px;
+  }
+  .action-card:nth-of-type(2) { border-left-color: var(--color-gov-green); }
+  .action-card:nth-of-type(3) { border-left-color: var(--color-saffron); }
+  .action-card .icon-wrap {
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
+    background: var(--color-white); display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+  .action-card .card-title { font-size: 17px; font-weight: 700; margin: 0 0 2px; color: var(--color-text); }
+  .action-card .card-desc { font-size: 13.5px; margin: 0; color: var(--color-text-secondary); }
+  .action-card .chevron { margin-left: auto; flex-shrink: 0; color: var(--color-text-muted); }
+
+  /* ==========================================================================
+     FORM ELEMENTS
+     ========================================================================== */
+  .form-group { margin-bottom: 22px; }
+  .form-question {
+    display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 10px; color: var(--color-text);
+  }
+  .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toggle-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .toggle-label {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 90px; min-height: 48px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 15.5px; font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    background: var(--color-white);
+  }
+  .toggle-input:checked + .toggle-label {
+    background: var(--color-primary-blue);
+    border-color: var(--color-primary-blue);
+    color: var(--color-white);
+  }
+  .toggle-input:focus-visible + .toggle-label {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+
+  select.select-input {
+    width: 100%;
+    min-height: var(--touch-min);
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-family: inherit;
+  }
+
+  .form-error {
+    background: var(--color-danger-bg);
+    border: 1px solid var(--color-danger-border);
+    color: #7A1E17;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .form-error[hidden] { display: none; }
+
+  /* ==========================================================================
+     RESULT CARDS (Eligibility outcome)
+     ========================================================================== */
+  .result-card {
+    border-radius: var(--radius-md);
+    padding: 18px;
+    border: 1px solid;
+    margin-bottom: 18px;
+  }
+  .result-card.eligible { background: var(--color-success-bg); border-color: var(--color-success-border); }
+  .result-card.missing  { background: var(--color-warning-bg); border-color: var(--color-warning-border); }
+  .result-card.not-eligible { background: var(--color-danger-bg); border-color: var(--color-danger-border); }
+  .result-card .result-title { font-size: 19px; margin-bottom: 6px; }
+  .result-card .result-body p { color: var(--color-text); margin-bottom: 10px; }
+  .result-card ul.result-list { margin: 8px 0 12px; }
+  .result-card ul.result-list li {
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.65);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .result-note {
+    font-size: 13.5px;
+    background: rgba(255,255,255,0.65);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    margin-top: 10px;
+    color: var(--color-text-secondary);
+  }
+
+  /* ==========================================================================
+     ENROLLMENT WIZARD
+     ========================================================================== */
+  .wizard-option {
+    width: 100%;
+    text-align: left;
+    background: var(--color-white);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    min-height: var(--touch-min);
+  }
+  .wizard-option:hover { border-color: var(--color-primary-blue); }
+  .wizard-option .wizard-option-title { font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
+  .wizard-option .wizard-option-desc { font-size: 13.5px; color: var(--color-text-secondary); }
+
+  .checklist-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .checklist-card h3 { font-size: 17px; margin-bottom: 12px; }
+  .checklist-card .doc-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 15px;
+  }
+  .checklist-card .doc-item:last-child { border-bottom: none; }
+  .checklist-card .doc-item .bullet {
+    flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px;
+  }
+
+  /* ==========================================================================
+     VISIT READINESS
+     ========================================================================== */
+  .readiness-status {
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    font-size: 16px;
+    border: 1px solid;
+  }
+  .readiness-status.ready { background: var(--color-success-bg); border-color: var(--color-success-border); color: #0B5B0B; }
+  .readiness-status.not-ready { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: #7A4A00; }
+  .readiness-status .missing-list { margin-top: 10px; font-weight: 400; font-size: 14px; }
+  .readiness-status .missing-list li { margin-bottom: 4px; }
+
+  .readiness-item {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 10px;
+    min-height: var(--touch-min);
+  }
+  .readiness-item input[type="checkbox"] {
+    width: 26px; height: 26px; flex-shrink: 0;
+    accent-color: var(--color-gov-green);
+  }
+  .readiness-item label { font-size: 15.5px; font-weight: 600; cursor: pointer; flex: 1; }
+
+  /* ==========================================================================
+     RESPONSIVE — scale up gracefully for tablets, kept mobile-first
+     ========================================================================== */
+  @media (min-width: 560px) {
+    :root { --max-width: 560px; }
+    .app-shell { border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+    .page-heading { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Thin tricolour strip: a quiet nod to Government of India visual language -->
+  <div class="tricolour-strip" aria-hidden="true">
+    <span class="saffron"></span><span class="white"></span><span class="green"></span>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- ======================= HEADER ======================= -->
+    <header class="app-header">
+      <button type="button" class="back-button" id="backButton">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Home
+      </button>
+      <div class="header-row">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Simple outline health-cross mark (not a national emblem, to avoid implying official status) -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="#FFFFFF" stroke-width="1.6"/>
+            <path d="M12 8v8M8 12h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Ayushman Sahayak</h1>
+          <p class="tagline">PMJAY &amp; MJPJAY Patient Guide</p>
+          <span class="unofficial-tag">Unofficial informational tool</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent">
+
+      <!-- ======================= HOME VIEW ======================= -->
+      <section class="view" id="view-home" tabindex="-1">
+        <div class="disclaimer-banner">
+          <span class="icon" aria-hidden="true">ℹ️</span>
+          <span>This free guide helps you prepare. It does not confirm final eligibility — please verify with the Ayushman&nbsp;Mitra / Arogya&nbsp;Mitra desk at the hospital.</span>
+        </div>
+
+        <h2 class="page-heading">Check if your treatment can be covered under PMJAY / MJPJAY</h2>
+        <p class="page-subtext">Answer a few quick questions before you visit the hospital. It takes about two minutes.</p>
+
+        <button type="button" class="action-card" data-goto="view-eligibility">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z" stroke="#1A5FB4" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3L15.5 9.5" stroke="#1A5FB4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>
+            <span class="card-title">Check Eligibility</span>
+            <p class="card-desc">See if you may qualify for cashless treatment.</p>
+          </span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button type="button" class="action-card" data-goto="view-enrollment">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h9l3 3V20a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5V4a.5.5 0 01.5-.5z" stroke="#138808" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.5h7M8.5 16.5h4.5" stroke="#138808" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <span>
+            <span class="card-title">Enrollment Guide</span>
+            <p class="card-desc">Find out what documents you need to enroll.</p>
+          </span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button type="button" class="action-card" data-goto="view-readiness">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="1.5" stroke="#FF9933" stroke-width="1.7"/><path d="M9 3.5h6a1 1 0 011 1V6H8V4.5a1 1 0 011-1z" stroke="#FF9933" stroke-width="1.7"/><path d="M8.5 12l2 2 4-4.2" stroke="#FF9933" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>
+            <span class="card-title">Visit Readiness</span>
+            <p class="card-desc">Make sure you're ready before you leave home.</p>
+          </span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <!-- ======================= ELIGIBILITY VIEW ======================= -->
+      <section class="view" id="view-eligibility" hidden tabindex="-1">
+
+        <!-- Question form panel -->
+        <div id="eligibilityFormPanel">
+          <h2 class="page-heading">Check Eligibility</h2>
+          <p class="page-subtext">Answer these 5 quick questions.</p>
+
+          <p class="form-error" id="eligibilityError" hidden role="alert">Please answer every question before continuing.</p>
+
+          <form id="eligibilityForm" novalidate>
+            <div class="form-group">
+              <span class="form-question" id="q-aadhaar-label">Do you have an Aadhaar Card?</span>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="q-aadhaar-label">
+                <input class="toggle-input" type="radio" name="hasAadhaar" id="aadhaar-yes" value="yes" required>
+                <label class="toggle-label" for="aadhaar-yes">Yes</label>
+                <input class="toggle-input" type="radio" name="hasAadhaar" id="aadhaar-no" value="no">
+                <label class="toggle-label" for="aadhaar-no">No</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-question" id="q-ayushman-label">Do you have an Ayushman Card?</span>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="q-ayushman-label">
+                <input class="toggle-input" type="radio" name="hasAyushmanCard" id="ayushman-yes" value="yes" required>
+                <label class="toggle-label" for="ayushman-yes">Yes</label>
+                <input class="toggle-input" type="radio" name="hasAyushmanCard" id="ayushman-no" value="no">
+                <label class="toggle-label" for="ayushman-no">No</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-question" id="q-ration-label">Do you have an Active Ration Card?</span>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="q-ration-label">
+                <input class="toggle-input" type="radio" name="hasRationCard" id="ration-yes" value="yes" required>
+                <label class="toggle-label" for="ration-yes">Yes</label>
+                <input class="toggle-input" type="radio" name="hasRationCard" id="ration-no" value="no">
+                <label class="toggle-label" for="ration-no">No</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-question" for="ageSelect">What is your age?</label>
+              <select class="select-input" name="ageBand" id="ageSelect" required>
+                <option value="" disabled selected>Select age range</option>
+                <option value="under_18">Under 18</option>
+                <option value="18_59">18 – 59</option>
+                <option value="60_69">60 – 69</option>
+                <option value="70_plus">70 and above</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <span class="form-question" id="q-family-label">Are all family members enrolled?</span>
+              <div class="toggle-group" role="radiogroup" aria-labelledby="q-family-label">
+                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-yes" value="yes" required>
+                <label class="toggle-label" for="family-yes">Yes</label>
+                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-no" value="no">
+                <label class="toggle-label" for="family-no">No</label>
+                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-unsure" value="not_sure">
+                <label class="toggle-label" for="family-unsure">Not sure</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Check My Eligibility</button>
+          </form>
+        </div>
+
+        <!-- Result panel (populated by JS, hidden until submission) -->
+        <div id="eligibilityResultPanel" hidden aria-live="polite">
+          <h2 class="page-heading">Your Result</h2>
+          <div id="eligibilityResultCard"></div>
+          <button type="button" class="btn btn-secondary" id="checkAgainBtn">Check Again</button>
+        </div>
+      </section>
+
+      <!-- ======================= ENROLLMENT WIZARD VIEW ======================= -->
+      <section class="view" id="view-enrollment" hidden tabindex="-1">
+
+        <div id="enrollmentChoicePanel">
+          <h2 class="page-heading">Enrollment Guide</h2>
+          <p class="page-subtext">What would you like to do?</p>
+          <div id="wizardOptionsList"><!-- populated by JS from CHECKLIST_DATA --></div>
+        </div>
+
+        <div id="enrollmentChecklistPanel" hidden aria-live="polite">
+          <h2 class="page-heading" id="checklistHeading">Documents to Carry</h2>
+          <div class="checklist-card">
+            <ul id="checklistItems"><!-- populated by JS --></ul>
+          </div>
+          <button type="button" class="btn btn-download" id="downloadChecklistBtn">Download Checklist</button>
+          <button type="button" class="btn btn-outline-neutral" id="chooseDifferentBtn">Choose a Different Option</button>
+        </div>
+      </section>
+
+      <!-- ======================= VISIT READINESS VIEW ======================= -->
+      <section class="view" id="view-readiness" hidden tabindex="-1">
+        <h2 class="page-heading">Visit Readiness</h2>
+        <p class="page-subtext">Check off each item before you leave for the hospital.</p>
+
+        <div class="readiness-status not-ready" id="readinessStatus" aria-live="polite">
+          🟠 Missing Items
+          <ul class="missing-list" id="readinessMissingList"></ul>
+        </div>
+
+        <div id="readinessItemsList"><!-- populated by JS from READINESS_ITEMS --></div>
+      </section>
+
+    </main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="app-footer">
+      <h3>Need help?</h3>
+      <p class="helpline-row">Ask the Ayushman Mitra / Arogya Mitra at your hospital's help desk.</p>
+      <p class="helpline-row"><strong>PMJAY Helpline:</strong> 14555 / 1800-111-565</p>
+      <p class="helpline-row"><strong>MJPJAY (Maharashtra) Helpline:</strong> 1800-233-2200 / 155388</p>
+      <p class="footer-disclaimer">Ayushman Sahayak is an independent, unofficial informational tool. It is not affiliated with the Government of India, the National Health Authority, or the Government of Maharashtra. Scheme rules can change — always confirm your eligibility and required documents at your hospital's help desk before your visit.</p>
+    </footer>
+
+  </div>
+
+<script>
+  'use strict';
+
+  /* ==========================================================================
+     DATA LAYER
+     --------------------------------------------------------------------------
+     Everything in this section is a plain JavaScript object so the MVP needs
+     no backend. Each block is written so it can be swapped for a Supabase
+     fetch later without touching the rendering code below — see the
+     "SUPABASE INTEGRATION NOTES" comment near the bottom of this section.
+     ========================================================================== */
+
+  // ---- Enrollment document checklists, keyed by wizard option -------------
+  var CHECKLIST_DATA = {
+    new_enrollment: {
+      title: 'New Enrollment',
+      description: 'First time applying for an Ayushman / MJPJAY card',
+      items: [
+        'Aadhaar Card (self)',
+        'Active Ration Card (Yellow / Orange / Antyodaya or applicable family ID)',
+        'Recent passport-size photograph',
+        'Active mobile number'
+      ]
+    },
+    add_family_member: {
+      title: 'Add Family Member',
+      description: 'Add a spouse, child, or dependent to an existing card',
+      items: [
+        'Aadhaar Card of the new member',
+        'Updated Ration Card showing the new member',
+        'Proof of relationship (e.g. marriage or birth certificate)',
+        "Existing family Ayushman Card, if already issued"
+      ]
+    },
+    newborn_enrollment: {
+      title: 'Newborn Enrollment',
+      description: 'Register a new baby under the family card',
+      items: [
+        'Birth Certificate',
+        'Updated Ration Card',
+        'Parent Aadhaar'
+      ]
+    },
+    update_details: {
+      title: 'Update Details',
+      description: 'Correct a name, address, or mobile number',
+      items: [
+        'Aadhaar Card',
+        'Existing Ayushman Card',
+        'Proof supporting the change (address proof / mobile number proof, etc.)'
+      ]
+    }
+  };
+
+  // ---- Visit readiness checklist -------------------------------------------
+  var READINESS_ITEMS = [
+    { id: 'aadhaar',  label: 'Original Aadhaar Card' },
+    { id: 'ration',   label: 'Original Ration Card' },
+    { id: 'ayushman', label: 'Ayushman Card' },
+    { id: 'mobile',   label: 'Mobile number linked to your Aadhaar / Ayushman Card' },
+    { id: 'presence', label: "Patient's physical presence at the hospital" }
+  ];
+
+  /**
+   * ---- Eligibility rule engine ---------------------------------------------
+   * Kept as a single pure function so the rules can be edited or replaced
+   * (e.g. by a Supabase-driven rules table) without touching any UI code.
+   *
+   * @param {Object} answers - form answers, see keys below
+   * @returns {{status: 'eligible'|'missing'|'not_eligible', missing: string[], notes: string[]}}
+   */
+  function evaluateEligibility(answers) {
+    var missing = [];
+    var notes = [];
+    var status;
+
+    if (answers.hasAyushmanCard === 'yes') {
+      // Rule 1: an issued Ayushman Card is the strongest signal of eligibility.
+      status = 'eligible';
+    } else {
+      // Rule 2: no card yet — check whether the base documents needed to
+      // generate one are in place.
+      if (answers.hasAadhaar !== 'yes') missing.push('Aadhaar Card');
+      if (answers.hasRationCard !== 'yes') missing.push('Active Ration Card');
+
+      if (missing.length === 0) {
+        // Has the base documents, just needs the card itself generated.
+        status = 'missing';
+        missing.push('Ayushman Card (can be generated at the hospital Ayushman Mitra desk or nearest Common Service Centre using your Aadhaar & Ration Card)');
+      } else {
+        // Missing a foundational document — cannot proceed yet.
+        status = 'not_eligible';
+      }
+    }
+
+    // Non-blocking advisory notes, shown alongside any status.
+    if (answers.allFamilyEnrolled === 'no' || answers.allFamilyEnrolled === 'not_sure') {
+      notes.push('Not all family members may be enrolled yet. Ask the Ayushman Mitra to check your family\u2019s enrollment status.');
+    }
+    if (answers.ageBand === '70_plus') {
+      notes.push('If you are aged 70 or above, you may also be separately eligible for the Ayushman Vay Vandana Card for senior citizens. Ask at the help desk.');
+    }
+
+    return { status: status, missing: missing, notes: notes };
+  }
+
+  /*
+    ---------------------------------------------------------------------------
+    SUPABASE INTEGRATION NOTES (for future iterations — not required for MVP)
+    ---------------------------------------------------------------------------
+    1. Add the Supabase JS client via a <script type="module"> tag or bundler.
+    2. Initialise once:
+         const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    3. Replace CHECKLIST_DATA with an async loader, e.g.:
+         async function loadChecklists() {
+           const { data } = await supabase.from('document_checklists').select('*');
+           return data; // shape it to match CHECKLIST_DATA's keys before use
+         }
+    4. Replace evaluateEligibility()'s body with a call to a Supabase Edge
+       Function (or a rules table) while keeping the same function signature
+       — evaluateEligibility(answers) => { status, missing, notes } — so none
+       of the rendering code in this file needs to change.
+    5. Visit-readiness state could be persisted per-patient in a Supabase
+       table keyed by a session/phone identifier if a "resume later" feature
+       is ever needed.
+    ---------------------------------------------------------------------------
+  */
+
+
+  /* ==========================================================================
+     VIEW / NAVIGATION MANAGEMENT
+     ========================================================================== */
+  var HOME_VIEW_ID = 'view-home';
+
+  function showView(viewId) {
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) {
+      views[i].hidden = (views[i].id !== viewId);
+    }
+    document.getElementById('backButton').classList.toggle('is-visible', viewId !== HOME_VIEW_ID);
+
+    // Move focus to the new view's top for keyboard & screen-reader users,
+    // and scroll it into view.
+    var target = document.getElementById(viewId);
+    if (target) {
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-goto]');
+    if (trigger) showView(trigger.getAttribute('data-goto'));
+  });
+
+  document.getElementById('backButton').addEventListener('click', function () {
+    showView(HOME_VIEW_ID);
+    // Reset any sub-panels so returning users see a clean starting state.
+    resetEligibilityView();
+    resetEnrollmentView();
+  });
+
+
+  /* ==========================================================================
+     ELIGIBILITY CHECKER
+     ========================================================================== */
+  var eligibilityForm = document.getElementById('eligibilityForm');
+  var eligibilityFormPanel = document.getElementById('eligibilityFormPanel');
+  var eligibilityResultPanel = document.getElementById('eligibilityResultPanel');
+  var eligibilityError = document.getElementById('eligibilityError');
+
+  var RESULT_CONTENT = {
+    eligible: {
+      className: 'eligible',
+      title: '✅ Likely Eligible',
+      intro: 'Good news — based on your answers, you are likely eligible for cashless treatment under PMJAY / MJPJAY.'
+    },
+    missing: {
+      className: 'missing',
+      title: '⚠️ Missing Documents',
+      intro: 'You may be eligible, but the following still needs to be completed:'
+    },
+    not_eligible: {
+      className: 'not-eligible',
+      title: '❌ Not Currently Eligible',
+      intro: 'You will need to complete the following before you can be enrolled:'
+    }
+  };
+
+  eligibilityForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (!eligibilityForm.checkValidity()) {
+      eligibilityError.hidden = false;
+      eligibilityForm.reportValidity();
+      return;
+    }
+    eligibilityError.hidden = true;
+
+    var formData = new FormData(eligibilityForm);
+    var answers = {
+      hasAadhaar: formData.get('hasAadhaar'),
+      hasAyushmanCard: formData.get('hasAyushmanCard'),
+      hasRationCard: formData.get('hasRationCard'),
+      ageBand: formData.get('ageBand'),
+      allFamilyEnrolled: formData.get('allFamilyEnrolled')
+    };
+
+    var result = evaluateEligibility(answers);
+    renderEligibilityResult(result);
+
+    eligibilityFormPanel.hidden = true;
+    eligibilityResultPanel.hidden = false;
+  });
+
+  function renderEligibilityResult(result) {
+    var content = RESULT_CONTENT[result.status];
+    var html = '';
+    html += '<div class="result-card ' + content.className + '">';
+    html += '  <h3 class="result-title">' + content.title + '</h3>';
+    html += '  <div class="result-body">';
+    html += '    <p>' + content.intro + '</p>';
+
+    if (result.missing.length) {
+      html += '<ul class="result-list">';
+      for (var i = 0; i < result.missing.length; i++) {
+        html += '<li>' + escapeHtml(result.missing[i]) + '</li>';
+      }
+      html += '</ul>';
+    }
+
+    if (result.status === 'eligible') {
+      html += '<p>Carry your Ayushman Card and Aadhaar Card to the hospital help desk (Ayushman Mitra) for verification.</p>';
+    } else if (result.status === 'missing') {
+      html += '<p>Visit your nearest Common Service Centre or the hospital\u2019s Ayushman Mitra desk with your Aadhaar and Ration Card to complete this step.</p>';
+    } else {
+      html += '<p>An Aadhaar Card (and an active Ration Card) are required as identity/family proof under this scheme. Please visit your nearest Aadhaar Seva Kendra or ration office first.</p>';
+    }
+
+    for (var n = 0; n < result.notes.length; n++) {
+      html += '<p class="result-note">' + escapeHtml(result.notes[n]) + '</p>';
+    }
+
+    html += '  </div>';
+    html += '</div>';
+
+    document.getElementById('eligibilityResultCard').innerHTML = html;
+  }
+
+  document.getElementById('checkAgainBtn').addEventListener('click', resetEligibilityView);
+
+  function resetEligibilityView() {
+    eligibilityForm.reset();
+    eligibilityError.hidden = true;
+    eligibilityFormPanel.hidden = false;
+    eligibilityResultPanel.hidden = true;
+  }
+
+  // Minimal HTML-escaping helper since some strings are rendered via innerHTML.
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+
+  /* ==========================================================================
+     ENROLLMENT WIZARD
+     ========================================================================== */
+  var wizardOptionsList = document.getElementById('wizardOptionsList');
+  var enrollmentChoicePanel = document.getElementById('enrollmentChoicePanel');
+  var enrollmentChecklistPanel = document.getElementById('enrollmentChecklistPanel');
+  var currentChecklistKey = null;
+
+  // Build the 4 wizard option buttons from CHECKLIST_DATA so the choice
+  // screen and the checklist screen always stay in sync with one data source.
+  (function renderWizardOptions() {
+    var order = ['new_enrollment', 'add_family_member', 'newborn_enrollment', 'update_details'];
+    var html = '';
+    for (var i = 0; i < order.length; i++) {
+      var key = order[i];
+      var item = CHECKLIST_DATA[key];
+      html += '<button type="button" class="wizard-option" data-checklist="' + key + '">';
+      html += '  <div class="wizard-option-title">' + escapeHtml(item.title) + '</div>';
+      html += '  <div class="wizard-option-desc">' + escapeHtml(item.description) + '</div>';
+      html += '</button>';
+    }
+    wizardOptionsList.innerHTML = html;
+  })();
+
+  wizardOptionsList.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-checklist]');
+    if (!btn) return;
+    showChecklist(btn.getAttribute('data-checklist'));
+  });
+
+  function showChecklist(key) {
+    currentChecklistKey = key;
+    var data = CHECKLIST_DATA[key];
+    if (!data) return;
+
+    document.getElementById('checklistHeading').textContent = data.title + ' — Documents to Carry';
+
+    var itemsHtml = '';
+    for (var i = 0; i < data.items.length; i++) {
+      itemsHtml += '<li class="doc-item">';
+      itemsHtml += '<svg class="bullet" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#138808" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#138808" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      itemsHtml += '<span>' + escapeHtml(data.items[i]) + '</span>';
+      itemsHtml += '</li>';
+    }
+    document.getElementById('checklistItems').innerHTML = itemsHtml;
+
+    enrollmentChoicePanel.hidden = true;
+    enrollmentChecklistPanel.hidden = false;
+  }
+
+  document.getElementById('chooseDifferentBtn').addEventListener('click', resetEnrollmentView);
+
+  function resetEnrollmentView() {
+    enrollmentChoicePanel.hidden = false;
+    enrollmentChecklistPanel.hidden = true;
+    currentChecklistKey = null;
+  }
+
+  // "Download Checklist" — generates a plain-text file client-side, no server needed.
+  document.getElementById('downloadChecklistBtn').addEventListener('click', function () {
+    if (!currentChecklistKey) return;
+    var data = CHECKLIST_DATA[currentChecklistKey];
+
+    var lines = [];
+    lines.push(data.title + ' — Documents to Carry');
+    lines.push('Ayushman Sahayak (unofficial PMJAY / MJPJAY patient guide)');
+    lines.push('');
+    for (var i = 0; i < data.items.length; i++) {
+      lines.push((i + 1) + '. ' + data.items[i]);
+    }
+    lines.push('');
+    lines.push('Please confirm final document requirements with your hospital\u2019s Ayushman Mitra desk.');
+
+    var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = data.title.replace(/\s+/g, '_') + '_Checklist.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+
+  /* ==========================================================================
+     VISIT READINESS
+     ========================================================================== */
+  var readinessItemsList = document.getElementById('readinessItemsList');
+  var readinessStatus = document.getElementById('readinessStatus');
+  var readinessMissingList = document.getElementById('readinessMissingList');
+
+  (function renderReadinessItems() {
+    var html = '';
+    for (var i = 0; i < READINESS_ITEMS.length; i++) {
+      var item = READINESS_ITEMS[i];
+      html += '<div class="readiness-item">';
+      html += '  <input type="checkbox" id="ready-' + item.id + '" data-label="' + escapeHtml(item.label) + '">';
+      html += '  <label for="ready-' + item.id + '">' + escapeHtml(item.label) + '</label>';
+      html += '</div>';
+    }
+    readinessItemsList.innerHTML = html;
+  })();
+
+  readinessItemsList.addEventListener('change', updateReadinessStatus);
+
+  function updateReadinessStatus() {
+    var checkboxes = readinessItemsList.querySelectorAll('input[type="checkbox"]');
+    var missing = [];
+    checkboxes.forEach(function (cb) {
+      if (!cb.checked) missing.push(cb.getAttribute('data-label'));
+    });
+
+    if (missing.length === 0) {
+      readinessStatus.className = 'readiness-status ready';
+      readinessStatus.innerHTML = '🟢 Ready for Visit — you have everything you need.';
+    } else {
+      readinessStatus.className = 'readiness-status not-ready';
+      var html = '🟠 Missing Items<ul class="missing-list" id="readinessMissingList">';
+      for (var i = 0; i < missing.length; i++) {
+        html += '<li>' + escapeHtml(missing[i]) + '</li>';
+      }
+      html += '</ul>';
+      readinessStatus.innerHTML = html;
+    }
+  }
+
+  // Initialise the status banner on load (everything unchecked = not ready).
+  updateReadinessStatus();
+
+</script>
+</body>
+</html>
