@@ -3,995 +3,1530 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="description" content="An easy-to-use guide to help patients understand PMJAY (Ayushman Bharat) and MJPJAY health scheme eligibility, enrollment, and hospital visit readiness.">
+<meta name="theme-color" content="#1A5FB4">
+<meta name="description" content="An easy, picture-based guide in English, Hindi and Marathi to help patients understand PMJAY (Ayushman Bharat) and MJPJAY eligibility, enrollment documents and hospital visit readiness.">
 <title>Ayushman Sahayak — PMJAY / MJPJAY Patient Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231A5FB4'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <style>
   /* ==========================================================================
-     DESIGN TOKENS
-     A single source of truth for colour, spacing and type so the look can be
-     re-themed by editing values here only.
+     DESIGN TOKENS — edit colours / sizes here only
      ========================================================================== */
   :root {
-    /* Brand colours (Government of India digital-service palette) */
-    --color-primary-blue: #1A5FB4;
-    --color-primary-blue-dark: #12447F;
-    --color-gov-green: #138808;
-    --color-saffron: #FF9933;
+    --blue: #1A5FB4;
+    --blue-dark: #12447F;
+    --blue-tint: #E8F0FB;
+    --green: #138808;
+    --green-tint: #E8F5E9;
+    --saffron: #FF9933;
+    --saffron-dark: #E07C00;
+    --saffron-tint: #FFF1E0;
+    --red: #C62828;
+    --red-tint: #FDECEC;
+    --grey-tint: #F1F3F6;
 
-    /* Neutrals */
-    --color-white: #FFFFFF;
-    --color-bg: #FFFFFF;
-    --color-card-bg: #F3F5F8;
-    --color-border: #D7DCE3;
-    --color-text: #1A1A1A;
-    --color-text-secondary: #4B5563;
-    --color-text-muted: #6B7280;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --border: #DCE2EA;
+    --text: #18202B;
+    --text-2: #475467;
+    --text-3: #6B7280;
 
-    /* Status colours */
-    --color-success-bg: #E8F5E9;
-    --color-success-border: #138808;
-    --color-warning-bg: #FFF4E5;
-    --color-warning-border: #E07C00;
-    --color-danger-bg: #FDECEC;
-    --color-danger-border: #B3261E;
-
-    /* Layout */
-    --radius-md: 10px;
-    --radius-sm: 6px;
-    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 6px rgba(16,24,40,.06);
     --max-width: 480px;
-    --touch-min: 56px;
   }
 
-  /* Respect users who have asked for reduced motion */
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   }
 
   /* ==========================================================================
-     RESET & BASE
+     BASE
      ========================================================================== */
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", Mangal, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { line-height: 1.3; margin: 0 0 8px; font-weight: 700; }
-  p { margin: 0 0 12px; color: var(--color-text-secondary); }
-  ul { margin: 0; padding: 0; list-style: none; }
-  a { color: var(--color-primary-blue); }
-  img, svg { display: block; }
+  html[lang="hi"] body, html[lang="mr"] body { line-height: 1.65; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  svg { display: block; }
+  a { color: var(--blue); }
 
-  /* Visible only to screen readers */
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-  }
+  :focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; border-radius: 10px; }
 
-  /* Consistent, generous keyboard focus ring everywhere */
-  a:focus-visible, button:focus-visible, input:focus-visible,
-  select:focus-visible, label:focus-visible {
-    outline: 3px solid var(--color-saffron);
-    outline-offset: 2px;
-    border-radius: var(--radius-sm);
-  }
+  .tricolour { display: flex; height: 5px; }
+  .tricolour span { flex: 1; }
+  .tricolour .s { background: var(--saffron); }
+  .tricolour .w { background: #fff; }
+  .tricolour .g { background: var(--green); }
 
   /* ==========================================================================
-     LAYOUT SHELL
+     SPLASH / LOADING SCREEN
      ========================================================================== */
-  .tricolour-strip { display: flex; height: 6px; }
-  .tricolour-strip span { flex: 1; }
-  .tricolour-strip .saffron { background: var(--color-saffron); }
-  .tricolour-strip .white   { background: var(--color-white); border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
-  .tricolour-strip .green   { background: var(--color-gov-green); }
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    background: #fff;
+    display: flex; flex-direction: column;
+    transition: opacity .45s ease;
+  }
+  #splash.is-hiding { opacity: 0; pointer-events: none; }
+  .splash-inner {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  .splash-logos { display: flex; align-items: center; gap: 20px; animation: rise .6s ease-out both; }
+  .splash-logo { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .splash-logo img { height: 118px; width: auto; display: block; }
+  .splash-logo figcaption { font-size: 12px; color: var(--text-3); font-weight: 600; max-width: 140px; line-height: 1.3; }
+  .splash-divider { width: 1.5px; height: 96px; background: var(--border); }
+  .splash-name { margin-top: 30px; font-size: 27px; font-weight: 800; color: var(--blue-dark); animation: rise .6s .15s ease-out both; }
+  .splash-name-dev { font-size: 21px; font-weight: 700; color: var(--blue); animation: rise .6s .25s ease-out both; }
+  .splash-tag { margin-top: 4px; font-size: 14px; color: var(--text-3); animation: rise .6s .35s ease-out both; }
+  .loader { width: 170px; height: 6px; margin-top: 28px; background: #E6EBF2; border-radius: 3px; overflow: hidden; }
+  .loader span {
+    display: block; height: 100%; width: 45%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--blue), var(--green));
+    animation: slide 1.1s ease-in-out infinite;
+  }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(230%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-  .app-shell {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    min-height: 100vh;
-    background: var(--color-bg);
-    display: flex;
-    flex-direction: column;
-  }
+  /* ==========================================================================
+     APP SHELL
+     ========================================================================== */
+  .shell { max-width: var(--max-width); margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
 
-  header.app-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--color-white);
-    border-bottom: 1px solid var(--color-border);
-    padding: 14px 16px;
-  }
-  .header-row { display: flex; align-items: center; gap: 12px; }
-  .brand-mark {
-    width: 42px; height: 42px; flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--color-primary-blue);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .brand-text h1 {
-    font-size: 18px; margin: 0; color: var(--color-primary-blue-dark);
-  }
-  .brand-text .tagline {
-    font-size: 12.5px; color: var(--color-text-muted); margin: 0;
-  }
-  .unofficial-tag {
-    display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 600;
-    color: var(--color-text-muted); letter-spacing: 0.02em;
-  }
-
-  .back-button {
-    display: none; /* toggled on via JS when not on home view */
-    align-items: center; gap: 6px;
-    background: none; border: none; cursor: pointer;
-    color: var(--color-primary-blue); font-size: 15px; font-weight: 600;
-    padding: 8px 4px; margin: -8px -4px 4px;
-    min-height: 40px;
-  }
-  .back-button.is-visible { display: inline-flex; }
-
-  main { flex: 1; padding: 20px 16px 8px; }
-
-  .disclaimer-banner {
-    background: #FFF8ED;
-    border: 1px solid #F1D9A8;
-    border-radius: var(--radius-md);
+  .hdr {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 8px;
     padding: 10px 12px;
-    font-size: 13px;
-    color: #6B4E00;
-    margin-bottom: 18px;
-    display: flex;
-    gap: 8px;
+    background: #fff; border-bottom: 1px solid var(--border);
   }
-  .disclaimer-banner .icon { flex-shrink: 0; }
+  .icon-btn {
+    flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 12px;
+    background: var(--blue-tint); color: var(--blue);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .brand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+  .brand-mark { flex-shrink: 0; width: 34px; height: 34px; }
+  .hdr.has-back .brand-mark { display: none; }
+  .brand-name { font-size: 16px; font-weight: 800; color: var(--blue-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang-switch { flex-shrink: 0; display: flex; background: var(--blue-tint); border-radius: 12px; padding: 3px; }
+  .lang-switch button {
+    min-width: 40px; min-height: 38px; padding: 0 8px;
+    border: 0; border-radius: 9px; background: transparent;
+    font-size: 14px; font-weight: 700; color: var(--text-2); cursor: pointer;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  @media (max-width: 380px) { .brand-mark { display: none; } }
 
-  footer.app-footer {
-    background: var(--color-card-bg);
-    border-top: 1px solid var(--color-border);
-    padding: 18px 16px 24px;
-    font-size: 13px;
-    color: var(--color-text-secondary);
-  }
-  footer.app-footer h3 { font-size: 13px; color: var(--color-text); margin-bottom: 6px; }
-  footer.app-footer .helpline-row { margin: 2px 0; }
-  footer.app-footer .footer-disclaimer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-muted); }
+  main { flex: 1; padding: 18px 16px 8px; }
+  .screen { animation: fade .2s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .foot { padding: 16px 18px 26px; font-size: 12.5px; color: var(--text-3); text-align: center; line-height: 1.5; }
 
   /* ==========================================================================
-     VIEWS
+     TYPE
      ========================================================================== */
-  .view { animation: fade-in 0.15s ease-out; }
-  .view[hidden] { display: none; }
-  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .hello { font-size: 17px; font-weight: 700; color: var(--saffron-dark); }
+  .h1 { font-size: 25px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; outline: none; }
+  .lead { font-size: 16px; color: var(--text-2); margin-bottom: 18px; }
+  .section-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin: 22px 0 10px; }
+  .section-title svg { width: 24px; height: 24px; color: var(--blue); }
 
-  .page-heading { font-size: 22px; margin-bottom: 4px; }
-  .page-subtext { font-size: 15px; margin-bottom: 20px; }
+  /* Picture holder used everywhere */
+  .art { flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+  .art svg { width: 70%; height: 70%; }
+  .tint-blue { background: var(--blue-tint); }
+  .tint-green { background: var(--green-tint); }
+  .tint-saffron { background: var(--saffron-tint); }
+  .tint-grey { background: var(--grey-tint); }
+  .tint-red { background: var(--red-tint); }
 
   /* ==========================================================================
      BUTTONS
      ========================================================================== */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--touch-min);
-    width: 100%;
-    padding: 14px 18px;
-    border-radius: var(--radius-md);
-    font-size: 17px;
-    font-weight: 700;
-    border: 2px solid transparent;
-    cursor: pointer;
-    text-align: center;
-    font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 58px; padding: 12px 18px;
+    border: 2px solid transparent; border-radius: 16px;
+    font-size: 18px; font-weight: 800; text-decoration: none; cursor: pointer;
   }
-  .btn-primary { background: var(--color-primary-blue); color: var(--color-white); }
-  .btn-primary:hover { background: var(--color-primary-blue-dark); }
-  .btn-secondary {
-    background: var(--color-white); color: var(--color-primary-blue);
-    border-color: var(--color-primary-blue);
+  .btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .btn + .btn { margin-top: 12px; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-outline { background: #fff; color: var(--blue); border-color: var(--blue); }
+  .btn-plain { background: transparent; color: var(--text-2); border-color: var(--border); }
+  .btn-row { margin-top: 22px; }
+
+  .listen {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 6px 18px 6px 14px;
+    border: 2px solid #CBDCF2; border-radius: 999px; background: #fff;
+    color: var(--blue); font-size: 16px; font-weight: 700; cursor: pointer;
   }
-  .btn-outline-neutral {
-    background: var(--color-white); color: var(--color-text);
-    border-color: var(--color-border);
-  }
-  .btn-download { background: var(--color-gov-green); color: var(--color-white); }
-  .btn + .btn { margin-top: 10px; }
+  .listen svg { width: 22px; height: 22px; }
+  .listen[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .listen-wrap { display: flex; justify-content: center; margin: 12px 0 20px; }
 
   /* ==========================================================================
-     HOME — ACTION CARDS
+     HOME
      ========================================================================== */
-  .action-card {
+  .big-card {
     display: flex; align-items: center; gap: 14px;
-    width: 100%;
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-left: 6px solid var(--color-primary-blue);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow-card);
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    min-height: 84px;
+    width: 100%; margin-bottom: 14px; padding: 14px;
+    background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+    box-shadow: var(--shadow); text-align: left; cursor: pointer;
+    transition: transform .1s;
   }
-  .action-card:nth-of-type(2) { border-left-color: var(--color-gov-green); }
-  .action-card:nth-of-type(3) { border-left-color: var(--color-saffron); }
-  .action-card .icon-wrap {
-    width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
-    background: var(--color-white); display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--color-border);
+  .big-card:active { transform: scale(.98); }
+  .big-card .art { width: 76px; height: 76px; border-radius: 18px; }
+  .big-card .txt { flex: 1; min-width: 0; }
+  .big-card .t { display: block; font-size: 18.5px; font-weight: 800; line-height: 1.3; }
+  .big-card .s { display: block; margin-top: 3px; font-size: 14.5px; color: var(--text-2); }
+  .big-card .go { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .big-card .go svg { width: 22px; height: 22px; }
+  .big-card.c-blue   { border-color: #CFE0F5; } .big-card.c-blue .go   { background: var(--blue); color: #fff; }
+  .big-card.c-green  { border-color: #CDE7CF; } .big-card.c-green .go  { background: var(--green); color: #fff; }
+  .big-card.c-saffron{ border-color: #FADDBA; } .big-card.c-saffron .go{ background: var(--saffron-dark); color: #fff; }
+
+  .help-box { margin-top: 22px; padding: 16px; background: var(--card); border-radius: 20px; border: 2px solid var(--border); }
+  .help-box h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+  .help-box h2 svg { width: 24px; height: 24px; color: var(--green); }
+  .call-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; margin-top: 10px;
+    background: var(--green-tint); border-radius: 14px;
+    text-decoration: none; color: var(--text);
   }
-  .action-card .card-title { font-size: 17px; font-weight: 700; margin: 0 0 2px; color: var(--color-text); }
-  .action-card .card-desc { font-size: 13.5px; margin: 0; color: var(--color-text-secondary); }
-  .action-card .chevron { margin-left: auto; flex-shrink: 0; color: var(--color-text-muted); }
+  .call-row .ic { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .call-row .ic svg { width: 24px; height: 24px; }
+  .call-row .num { display: block; font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+  .call-row .lbl { display: block; font-size: 13.5px; color: var(--text-2); }
+  .call-row .pill { margin-left: auto; flex-shrink: 0; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--green); font-weight: 800; font-size: 15px; }
+
+  .note {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px; margin-top: 12px;
+    background: #EEF4FC; border-radius: 14px;
+    font-size: 15px; color: var(--text);
+  }
+  .note .art { width: 44px; height: 44px; border-radius: 12px; background: #fff; }
+  .note .art svg { width: 82%; height: 82%; }
+  .note.warm { background: #FFF6EA; }
 
   /* ==========================================================================
-     FORM ELEMENTS
+     STEP-BY-STEP QUESTIONS
      ========================================================================== */
-  .form-group { margin-bottom: 22px; }
-  .form-question {
-    display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 10px; color: var(--color-text);
-  }
-  .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
-  .toggle-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-  .toggle-label {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 90px; min-height: 48px;
-    padding: 10px 18px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: 15.5px; font-weight: 600;
-    color: var(--color-text);
-    cursor: pointer;
-    background: var(--color-white);
-  }
-  .toggle-input:checked + .toggle-label {
-    background: var(--color-primary-blue);
-    border-color: var(--color-primary-blue);
-    color: var(--color-white);
-  }
-  .toggle-input:focus-visible + .toggle-label {
-    outline: 3px solid var(--color-saffron);
-    outline-offset: 2px;
-  }
+  .progress { display: flex; gap: 6px; }
+  .progress i { flex: 1; height: 9px; border-radius: 5px; background: #DDE3EC; }
+  .progress i.done { background: var(--blue); }
+  .progress i.now { background: var(--saffron); }
+  .step-label { margin: 8px 0 14px; font-size: 14.5px; font-weight: 700; color: var(--text-3); }
 
-  select.select-input {
-    width: 100%;
-    min-height: var(--touch-min);
-    font-size: 16px;
-    padding: 12px 14px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    color: var(--color-text);
-    font-family: inherit;
-  }
+  .q-art { width: 156px; height: 156px; margin: 4px auto 18px; border-radius: 50%; }
+  .q-art svg { width: 64%; height: 64%; }
+  .q-text { font-size: 24px; font-weight: 800; line-height: 1.35; text-align: center; outline: none; }
+  .q-hint { margin-top: 6px; font-size: 15px; color: var(--text-2); text-align: center; }
 
-  .form-error {
-    background: var(--color-danger-bg);
-    border: 1px solid var(--color-danger-border);
-    color: #7A1E17;
-    padding: 10px 12px;
-    border-radius: var(--radius-md);
-    font-size: 14px;
-    margin-bottom: 16px;
+  .answers { display: grid; gap: 12px; }
+  .answers.cols-2 { grid-template-columns: 1fr 1fr; }
+  .answers.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .ans {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 128px; padding: 14px 8px;
+    background: var(--card); border: 3px solid var(--border); border-radius: 20px;
+    font-size: 21px; font-weight: 800; cursor: pointer; text-align: center;
+    box-shadow: var(--shadow); transition: transform .1s, background .15s, border-color .15s;
   }
-  .form-error[hidden] { display: none; }
+  .answers.cols-3 .ans { font-size: 17px; min-height: 120px; }
+  .ans:active { transform: scale(.97); }
+  .ans svg { width: 54px; height: 54px; }
+  .ans.yes.sel   { border-color: var(--green); background: var(--green-tint); }
+  .ans.no.sel    { border-color: var(--red); background: var(--red-tint); }
+  .ans.unsure.sel{ border-color: var(--text-3); background: var(--grey-tint); }
+
+  .age-tile .art { width: 84px; height: 84px; border-radius: 50%; }
+  .age-tile .art svg { width: 86%; height: 86%; }
+  .age-tile .range { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  .age-tile .lbl { font-size: 14.5px; font-weight: 600; color: var(--text-2); }
+  .age-tile.sel { border-color: var(--blue); background: var(--blue-tint); }
 
   /* ==========================================================================
-     RESULT CARDS (Eligibility outcome)
+     RESULT
      ========================================================================== */
-  .result-card {
-    border-radius: var(--radius-md);
-    padding: 18px;
-    border: 1px solid;
-    margin-bottom: 18px;
+  .hero { text-align: center; padding: 24px 18px; border-radius: 22px; border: 2px solid transparent; }
+  .hero.ok   { background: var(--green-tint);   border-color: #B9DDBB; }
+  .hero.warn { background: var(--saffron-tint); border-color: #F6D3A6; }
+  .hero.stop { background: var(--red-tint);     border-color: #F2C0BD; }
+  .hero > svg { width: 92px; height: 92px; margin: 0 auto 12px; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .hero .h1 { margin-bottom: 4px; }
+  .hero p { font-size: 16.5px; color: var(--text); }
+
+  .row-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; margin-bottom: 10px;
+    background: var(--card); border: 2px solid var(--border); border-radius: 16px;
   }
-  .result-card.eligible { background: var(--color-success-bg); border-color: var(--color-success-border); }
-  .result-card.missing  { background: var(--color-warning-bg); border-color: var(--color-warning-border); }
-  .result-card.not-eligible { background: var(--color-danger-bg); border-color: var(--color-danger-border); }
-  .result-card .result-title { font-size: 19px; margin-bottom: 6px; }
-  .result-card .result-body p { color: var(--color-text); margin-bottom: 10px; }
-  .result-card ul.result-list { margin: 8px 0 12px; }
-  .result-card ul.result-list li {
-    padding: 8px 10px;
-    background: rgba(255,255,255,0.65);
-    border-radius: var(--radius-sm);
-    margin-bottom: 6px;
-    font-size: 14.5px;
-    font-weight: 600;
+  .row-card .art { width: 58px; height: 58px; }
+  .row-card b { display: block; font-size: 17px; line-height: 1.35; }
+  .row-card small { display: block; margin-top: 2px; font-size: 14px; color: var(--text-2); }
+  .row-card.need { border-color: #F6D3A6; }
+
+  .steps { margin: 0; padding: 0; list-style: none; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 17px; top: 20px; bottom: 20px; width: 3px; background: #D5E2F3; border-radius: 2px; }
+  .step { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .step-num {
+    position: relative; z-index: 1; flex-shrink: 0;
+    width: 37px; height: 37px; border-radius: 50%;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 4px var(--bg);
   }
-  .result-note {
-    font-size: 13.5px;
-    background: rgba(255,255,255,0.65);
-    border-radius: var(--radius-sm);
-    padding: 8px 10px;
-    margin-top: 10px;
-    color: var(--color-text-secondary);
-  }
+  .step-body { flex: 1; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+  .step-body .art { width: 52px; height: 52px; border-radius: 14px; }
+  .step-body p { font-size: 16px; font-weight: 600; line-height: 1.4; }
 
   /* ==========================================================================
-     ENROLLMENT WIZARD
+     TILES (enrollment choices, readiness, where-to-go)
      ========================================================================== */
-  .wizard-option {
-    width: 100%;
-    text-align: left;
-    background: var(--color-white);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    font-family: inherit;
-    min-height: var(--touch-min);
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tiles > :last-child:nth-child(odd) { grid-column: span 2; }
+  .tile {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+    min-height: 168px; padding: 16px 10px 14px;
+    background: var(--card); border: 3px solid var(--border); border-radius: 20px;
+    text-align: center; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform .1s, border-color .15s, background .15s;
   }
-  .wizard-option:hover { border-color: var(--color-primary-blue); }
-  .wizard-option .wizard-option-title { font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
-  .wizard-option .wizard-option-desc { font-size: 13.5px; color: var(--color-text-secondary); }
+  .tile:active { transform: scale(.97); }
+  .tile .art { width: 78px; height: 78px; border-radius: 50%; }
+  .tile b { font-size: 17px; line-height: 1.3; }
+  .tile small { font-size: 13.5px; color: var(--text-2); line-height: 1.35; }
+  .tile.small { min-height: 0; cursor: default; box-shadow: none; border-width: 2px; }
+  .tile.small .art { width: 60px; height: 60px; }
+  .tile.small b { font-size: 15px; }
 
-  .checklist-card {
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: 18px;
-    margin-bottom: 18px;
+  .tick {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 3px solid var(--border); background: #fff; color: #fff;
+    display: flex; align-items: center; justify-content: center;
   }
-  .checklist-card h3 { font-size: 17px; margin-bottom: 12px; }
-  .checklist-card .doc-item {
-    display: flex; gap: 10px; align-items: flex-start;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--color-border);
-    font-size: 15px;
-  }
-  .checklist-card .doc-item:last-child { border-bottom: none; }
-  .checklist-card .doc-item .bullet {
-    flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px;
-  }
+  .tick svg { width: 18px; height: 18px; opacity: 0; }
+  .tile[aria-pressed="true"] { border-color: var(--green); background: #F2FAF2; }
+  .tile[aria-pressed="true"] .tick { background: var(--green); border-color: var(--green); }
+  .tile[aria-pressed="true"] .tick svg { opacity: 1; }
+
+  .meter { height: 14px; border-radius: 7px; background: #E2E8F0; overflow: hidden; }
+  .meter span { display: block; height: 100%; border-radius: 7px; background: var(--green); transition: width .3s ease; }
+  .meter-label { display: flex; justify-content: space-between; margin: 8px 0 16px; font-size: 16px; font-weight: 800; }
+  .meter-label span:last-child { color: var(--text-3); font-weight: 700; }
+
+  .all-ready { margin-bottom: 18px; padding: 18px; border-radius: 20px; background: var(--green-tint); border: 2px solid var(--green); text-align: center; }
+  .all-ready svg { width: 72px; height: 72px; margin: 0 auto 8px; animation: pop .35s ease-out; }
+  .all-ready b { display: block; font-size: 21px; color: #0B5B0B; }
+
+  .doc-list { margin: 0; padding: 0; list-style: none; }
+  .doc-list .row-card { position: relative; }
+  .doc-list .idx { position: absolute; top: -6px; left: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .doc-list .row-card b { font-size: 16.5px; font-weight: 700; }
+
+  .check-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .check-head .art { width: 64px; height: 64px; }
+
+  .link-btn { display: block; margin: 16px auto 0; padding: 10px; border: 0; background: none; color: var(--text-2); font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
   /* ==========================================================================
-     VISIT READINESS
+     LANGUAGE PICKER (first visit)
      ========================================================================== */
-  .readiness-status {
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 18px;
-    font-weight: 700;
-    font-size: 16px;
-    border: 1px solid;
+  .lang-screen { text-align: center; padding-top: 8px; }
+  .lang-screen .art { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; }
+  .lang-screen .h1 { font-size: 22px; margin-bottom: 0; }
+  .lang-screen .alt { font-size: 18px; font-weight: 700; color: var(--text-2); }
+  .lang-list { margin-top: 24px; display: grid; gap: 14px; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 16px;
+    width: 100%; min-height: 80px; padding: 12px 16px;
+    background: var(--card); border: 3px solid var(--border); border-radius: 20px;
+    cursor: pointer; text-align: left; box-shadow: var(--shadow);
   }
-  .readiness-status.ready { background: var(--color-success-bg); border-color: var(--color-success-border); color: #0B5B0B; }
-  .readiness-status.not-ready { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: #7A4A00; }
-  .readiness-status .missing-list { margin-top: 10px; font-weight: 400; font-size: 14px; }
-  .readiness-status .missing-list li { margin-bottom: 4px; }
+  .lang-btn:active { transform: scale(.98); }
+  .lang-btn .glyph { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; }
+  .lang-btn .nm { display: block; font-size: 23px; font-weight: 800; }
+  .lang-btn .en { display: block; font-size: 14px; color: var(--text-3); }
 
-  .readiness-item {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    margin-bottom: 10px;
-    min-height: var(--touch-min);
-  }
-  .readiness-item input[type="checkbox"] {
-    width: 26px; height: 26px; flex-shrink: 0;
-    accent-color: var(--color-gov-green);
-  }
-  .readiness-item label { font-size: 15.5px; font-weight: 600; cursor: pointer; flex: 1; }
-
-  /* ==========================================================================
-     RESPONSIVE — scale up gracefully for tablets, kept mobile-first
-     ========================================================================== */
   @media (min-width: 560px) {
     :root { --max-width: 560px; }
-    .app-shell { border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
-    .page-heading { font-size: 25px; }
+    .shell { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
   }
 </style>
 </head>
 <body>
 
-  <!-- Thin tricolour strip: a quiet nod to Government of India visual language -->
-  <div class="tricolour-strip" aria-hidden="true">
-    <span class="saffron"></span><span class="white"></span><span class="green"></span>
+<noscript>
+  <style>#splash { display: none; }</style>
+  <p style="padding:20px;font-size:18px">Please turn on JavaScript to use this guide. / इस गाइड के लिए JavaScript चालू करें। / या मार्गदर्शकासाठी JavaScript सुरू करा.</p>
+</noscript>
+
+<!-- ======================= LOADING SCREEN ======================= -->
+<div id="splash" role="status" aria-live="polite">
+  <div class="tricolour" aria-hidden="true"><span class="s"></span><span class="w"></span><span class="g"></span></div>
+  <div class="splash-inner">
+    <div class="splash-logos">
+      <figure class="splash-logo">
+        <img src="data:image/png;base64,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" alt="M.I.C.E Lab — Medical Innovation Creativity &amp; Entrepreneurship Lab">
+      </figure>
+      <span class="splash-divider" aria-hidden="true"></span>
+      <figure class="splash-logo">
+        <img src="data:image/png;base64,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" alt="Grant Government Medical College crest">
+        <figcaption>Grant Government Medical College, Mumbai</figcaption>
+      </figure>
+    </div>
+    <div class="splash-name">Ayushman Sahayak</div>
+    <div class="splash-name-dev">आयुष्मान सहायक</div>
+    <div class="splash-tag">PMJAY &amp; MJPJAY Patient Guide</div>
+    <div class="loader" aria-hidden="true"><span></span></div>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Loading…</span>
   </div>
+</div>
 
-  <div class="app-shell">
+<!-- ======================= APP ======================= -->
+<div class="tricolour" aria-hidden="true"><span class="s"></span><span class="w"></span><span class="g"></span></div>
+<div class="shell">
+  <header class="hdr">
+    <button type="button" class="icon-btn" id="backBtn" data-act="back" aria-label="Back" hidden></button>
+    <div class="brand">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <span class="brand-name" id="brandName">Ayushman Sahayak</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / भाषा">
+      <button type="button" data-act="lang" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-act="lang" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-act="lang" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+    </div>
+  </header>
 
-    <!-- ======================= HEADER ======================= -->
-    <header class="app-header">
-      <button type="button" class="back-button" id="backButton">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Home
-      </button>
-      <div class="header-row">
-        <div class="brand-mark" aria-hidden="true">
-          <!-- Simple outline health-cross mark (not a national emblem, to avoid implying official status) -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="#FFFFFF" stroke-width="1.6"/>
-            <path d="M12 8v8M8 12h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1>Ayushman Sahayak</h1>
-          <p class="tagline">PMJAY &amp; MJPJAY Patient Guide</p>
-          <span class="unofficial-tag">Unofficial informational tool</span>
-        </div>
-      </div>
-    </header>
+  <main id="main" aria-live="polite"></main>
 
-    <main id="mainContent">
-
-      <!-- ======================= HOME VIEW ======================= -->
-      <section class="view" id="view-home" tabindex="-1">
-        <div class="disclaimer-banner">
-          <span class="icon" aria-hidden="true">ℹ️</span>
-          <span>This free guide helps you prepare. It does not confirm final eligibility — please verify with the Ayushman&nbsp;Mitra / Arogya&nbsp;Mitra desk at the hospital.</span>
-        </div>
-
-        <h2 class="page-heading">Check if your treatment can be covered under PMJAY / MJPJAY</h2>
-        <p class="page-subtext">Answer a few quick questions before you visit the hospital. It takes about two minutes.</p>
-
-        <button type="button" class="action-card" data-goto="view-eligibility">
-          <span class="icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z" stroke="#1A5FB4" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3L15.5 9.5" stroke="#1A5FB4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span>
-            <span class="card-title">Check Eligibility</span>
-            <p class="card-desc">See if you may qualify for cashless treatment.</p>
-          </span>
-          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <button type="button" class="action-card" data-goto="view-enrollment">
-          <span class="icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h9l3 3V20a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5V4a.5.5 0 01.5-.5z" stroke="#138808" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.5h7M8.5 16.5h4.5" stroke="#138808" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
-          <span>
-            <span class="card-title">Enrollment Guide</span>
-            <p class="card-desc">Find out what documents you need to enroll.</p>
-          </span>
-          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <button type="button" class="action-card" data-goto="view-readiness">
-          <span class="icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="1.5" stroke="#FF9933" stroke-width="1.7"/><path d="M9 3.5h6a1 1 0 011 1V6H8V4.5a1 1 0 011-1z" stroke="#FF9933" stroke-width="1.7"/><path d="M8.5 12l2 2 4-4.2" stroke="#FF9933" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span>
-            <span class="card-title">Visit Readiness</span>
-            <p class="card-desc">Make sure you're ready before you leave home.</p>
-          </span>
-          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </section>
-
-      <!-- ======================= ELIGIBILITY VIEW ======================= -->
-      <section class="view" id="view-eligibility" hidden tabindex="-1">
-
-        <!-- Question form panel -->
-        <div id="eligibilityFormPanel">
-          <h2 class="page-heading">Check Eligibility</h2>
-          <p class="page-subtext">Answer these 5 quick questions.</p>
-
-          <p class="form-error" id="eligibilityError" hidden role="alert">Please answer every question before continuing.</p>
-
-          <form id="eligibilityForm" novalidate>
-            <div class="form-group">
-              <span class="form-question" id="q-aadhaar-label">Do you have an Aadhaar Card?</span>
-              <div class="toggle-group" role="radiogroup" aria-labelledby="q-aadhaar-label">
-                <input class="toggle-input" type="radio" name="hasAadhaar" id="aadhaar-yes" value="yes" required>
-                <label class="toggle-label" for="aadhaar-yes">Yes</label>
-                <input class="toggle-input" type="radio" name="hasAadhaar" id="aadhaar-no" value="no">
-                <label class="toggle-label" for="aadhaar-no">No</label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <span class="form-question" id="q-ayushman-label">Do you have an Ayushman Card?</span>
-              <div class="toggle-group" role="radiogroup" aria-labelledby="q-ayushman-label">
-                <input class="toggle-input" type="radio" name="hasAyushmanCard" id="ayushman-yes" value="yes" required>
-                <label class="toggle-label" for="ayushman-yes">Yes</label>
-                <input class="toggle-input" type="radio" name="hasAyushmanCard" id="ayushman-no" value="no">
-                <label class="toggle-label" for="ayushman-no">No</label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <span class="form-question" id="q-ration-label">Do you have an Active Ration Card?</span>
-              <div class="toggle-group" role="radiogroup" aria-labelledby="q-ration-label">
-                <input class="toggle-input" type="radio" name="hasRationCard" id="ration-yes" value="yes" required>
-                <label class="toggle-label" for="ration-yes">Yes</label>
-                <input class="toggle-input" type="radio" name="hasRationCard" id="ration-no" value="no">
-                <label class="toggle-label" for="ration-no">No</label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-question" for="ageSelect">What is your age?</label>
-              <select class="select-input" name="ageBand" id="ageSelect" required>
-                <option value="" disabled selected>Select age range</option>
-                <option value="under_18">Under 18</option>
-                <option value="18_59">18 – 59</option>
-                <option value="60_69">60 – 69</option>
-                <option value="70_plus">70 and above</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <span class="form-question" id="q-family-label">Are all family members enrolled?</span>
-              <div class="toggle-group" role="radiogroup" aria-labelledby="q-family-label">
-                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-yes" value="yes" required>
-                <label class="toggle-label" for="family-yes">Yes</label>
-                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-no" value="no">
-                <label class="toggle-label" for="family-no">No</label>
-                <input class="toggle-input" type="radio" name="allFamilyEnrolled" id="family-unsure" value="not_sure">
-                <label class="toggle-label" for="family-unsure">Not sure</label>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Check My Eligibility</button>
-          </form>
-        </div>
-
-        <!-- Result panel (populated by JS, hidden until submission) -->
-        <div id="eligibilityResultPanel" hidden aria-live="polite">
-          <h2 class="page-heading">Your Result</h2>
-          <div id="eligibilityResultCard"></div>
-          <button type="button" class="btn btn-secondary" id="checkAgainBtn">Check Again</button>
-        </div>
-      </section>
-
-      <!-- ======================= ENROLLMENT WIZARD VIEW ======================= -->
-      <section class="view" id="view-enrollment" hidden tabindex="-1">
-
-        <div id="enrollmentChoicePanel">
-          <h2 class="page-heading">Enrollment Guide</h2>
-          <p class="page-subtext">What would you like to do?</p>
-          <div id="wizardOptionsList"><!-- populated by JS from CHECKLIST_DATA --></div>
-        </div>
-
-        <div id="enrollmentChecklistPanel" hidden aria-live="polite">
-          <h2 class="page-heading" id="checklistHeading">Documents to Carry</h2>
-          <div class="checklist-card">
-            <ul id="checklistItems"><!-- populated by JS --></ul>
-          </div>
-          <button type="button" class="btn btn-download" id="downloadChecklistBtn">Download Checklist</button>
-          <button type="button" class="btn btn-outline-neutral" id="chooseDifferentBtn">Choose a Different Option</button>
-        </div>
-      </section>
-
-      <!-- ======================= VISIT READINESS VIEW ======================= -->
-      <section class="view" id="view-readiness" hidden tabindex="-1">
-        <h2 class="page-heading">Visit Readiness</h2>
-        <p class="page-subtext">Check off each item before you leave for the hospital.</p>
-
-        <div class="readiness-status not-ready" id="readinessStatus" aria-live="polite">
-          🟠 Missing Items
-          <ul class="missing-list" id="readinessMissingList"></ul>
-        </div>
-
-        <div id="readinessItemsList"><!-- populated by JS from READINESS_ITEMS --></div>
-      </section>
-
-    </main>
-
-    <!-- ======================= FOOTER ======================= -->
-    <footer class="app-footer">
-      <h3>Need help?</h3>
-      <p class="helpline-row">Ask the Ayushman Mitra / Arogya Mitra at your hospital's help desk.</p>
-      <p class="helpline-row"><strong>PMJAY Helpline:</strong> 14555 / 1800-111-565</p>
-      <p class="helpline-row"><strong>MJPJAY (Maharashtra) Helpline:</strong> 1800-233-2200 / 155388</p>
-      <p class="footer-disclaimer">Ayushman Sahayak is an independent, unofficial informational tool. It is not affiliated with the Government of India, the National Health Authority, or the Government of Maharashtra. Scheme rules can change — always confirm your eligibility and required documents at your hospital's help desk before your visit.</p>
-    </footer>
-
-  </div>
+  <footer class="foot" id="foot"></footer>
+</div>
 
 <script>
-  'use strict';
+'use strict';
 
-  /* ==========================================================================
-     DATA LAYER
-     --------------------------------------------------------------------------
-     Everything in this section is a plain JavaScript object so the MVP needs
-     no backend. Each block is written so it can be swapped for a Supabase
-     fetch later without touching the rendering code below — see the
-     "SUPABASE INTEGRATION NOTES" comment near the bottom of this section.
-     ========================================================================== */
+/* ============================================================================
+   1. TEXT IN THREE LANGUAGES
+   ----------------------------------------------------------------------------
+   Every word on screen lives here. To fix a translation, edit it here only.
+   {n} and {t} are filled in by the code (numbers).
+   ============================================================================ */
+var T = {
+  en: {
+    appName: "Ayushman Sahayak",
+    back: "Back",
+    listen: "Listen",
+    stop: "Stop",
+    chooseLang: "Choose your language",
 
-  // ---- Enrollment document checklists, keyed by wizard option -------------
-  var CHECKLIST_DATA = {
-    new_enrollment: {
-      title: 'New Enrollment',
-      description: 'First time applying for an Ayushman / MJPJAY card',
-      items: [
-        'Aadhaar Card (self)',
-        'Active Ration Card (Yellow / Orange / Antyodaya or applicable family ID)',
-        'Recent passport-size photograph',
-        'Active mobile number'
-      ]
-    },
-    add_family_member: {
-      title: 'Add Family Member',
-      description: 'Add a spouse, child, or dependent to an existing card',
-      items: [
-        'Aadhaar Card of the new member',
-        'Updated Ration Card showing the new member',
-        'Proof of relationship (e.g. marriage or birth certificate)',
-        "Existing family Ayushman Card, if already issued"
-      ]
-    },
-    newborn_enrollment: {
-      title: 'Newborn Enrollment',
-      description: 'Register a new baby under the family card',
-      items: [
-        'Birth Certificate',
-        'Updated Ration Card',
-        'Parent Aadhaar'
-      ]
-    },
-    update_details: {
-      title: 'Update Details',
-      description: 'Correct a name, address, or mobile number',
-      items: [
-        'Aadhaar Card',
-        'Existing Ayushman Card',
-        'Proof supporting the change (address proof / mobile number proof, etc.)'
-      ]
-    }
-  };
+    hello: "Namaste 🙏",
+    homeTitle: "How can we help you today?",
+    card1: "Can my treatment be free?",
+    card1s: "Answer 5 easy questions",
+    card2: "How do I make my card?",
+    card2s: "See which documents you need",
+    card3: "Going to the hospital?",
+    card3s: "Check your bag before you leave",
+    helpTitle: "Need help? Call free",
+    pmjayLine: "PMJAY (all India)",
+    mjpjayLine: "MJPJAY (Maharashtra)",
+    or: "or",
+    call: "Call",
+    homeNote: "This guide helps you prepare. The hospital help desk (Ayushman Mitra / Arogya Mitra) gives the final answer.",
 
-  // ---- Visit readiness checklist -------------------------------------------
-  var READINESS_ITEMS = [
-    { id: 'aadhaar',  label: 'Original Aadhaar Card' },
-    { id: 'ration',   label: 'Original Ration Card' },
-    { id: 'ayushman', label: 'Ayushman Card' },
-    { id: 'mobile',   label: 'Mobile number linked to your Aadhaar / Ayushman Card' },
-    { id: 'presence', label: "Patient's physical presence at the hospital" }
-  ];
+    qOf: "Question {n} of {t}",
+    q_hasAadhaar: "Do you have an Aadhaar card?",
+    q_hasAyushmanCard: "Do you have an Ayushman card?",
+    q_hasRationCard: "Do you have a ration card that is in use?",
+    h_hasRationCard: "Yellow, Orange or Antyodaya card",
+    q_ageBand: "How old is the patient?",
+    q_allFamilyEnrolled: "Are all family members added to the card?",
+    yes: "Yes",
+    no: "No",
+    notSure: "Not sure",
+    age_under_18: "Child",
+    age_18_59: "Adult",
+    age_60_69: "Senior",
+    age_70_plus: "70 and above",
 
-  /**
-   * ---- Eligibility rule engine ---------------------------------------------
-   * Kept as a single pure function so the rules can be edited or replaced
-   * (e.g. by a Supabase-driven rules table) without touching any UI code.
-   *
-   * @param {Object} answers - form answers, see keys below
-   * @returns {{status: 'eligible'|'missing'|'not_eligible', missing: string[], notes: string[]}}
-   */
-  function evaluateEligibility(answers) {
-    var missing = [];
-    var notes = [];
-    var status;
+    res_eligible_t: "Good news! You are likely eligible",
+    res_eligible_s: "You can likely get cashless treatment under PMJAY / MJPJAY.",
+    res_missing_t: "Almost there!",
+    res_missing_s: "You need an Ayushman card first.",
+    res_not_eligible_t: "First, get these documents",
+    res_not_eligible_s: "You need them before you can enroll.",
+    youNeed: "You need",
+    nextSteps: "What to do next",
+    goodToKnow: "Good to know",
+    need_aadhaar: "Aadhaar card",
+    need_aadhaar_w: "Get it at: Aadhaar Seva Kendra",
+    need_ration: "Ration card",
+    need_ration_w: "Get it at: Ration office",
+    need_ayushman: "Ayushman card",
+    need_ayushman_w: "Made at the hospital Ayushman Mitra desk or a CSC centre",
+    st_el_1: "Take your Ayushman card and Aadhaar card",
+    st_el_2: "Go to the Ayushman Mitra / Arogya Mitra desk at the hospital",
+    st_el_3: "They will check your card",
+    st_mi_1: "Take your Aadhaar card and ration card",
+    st_mi_2: "Go to the hospital Ayushman Mitra desk or nearest CSC centre",
+    st_mi_3: "Get your Ayushman card made there",
+    st_ne_aadhaar: "Go to an Aadhaar Seva Kendra and get your Aadhaar card",
+    st_ne_ration: "Go to the ration office and get your ration card",
+    st_ne_last: "When you have them, come back and check again",
+    note_family: "Some family members may not be added yet. Ask the Ayushman Mitra to check.",
+    note_vayVandana: "Age 70 or above? You may also get the Ayushman Vay Vandana card for senior citizens. Ask at the help desk.",
+    finalNote: "The hospital help desk will confirm the final answer.",
+    home: "Home",
+    startAgain: "Start again",
 
-    if (answers.hasAyushmanCard === 'yes') {
-      // Rule 1: an issued Ayushman Card is the strongest signal of eligibility.
-      status = 'eligible';
-    } else {
-      // Rule 2: no card yet — check whether the base documents needed to
-      // generate one are in place.
-      if (answers.hasAadhaar !== 'yes') missing.push('Aadhaar Card');
-      if (answers.hasRationCard !== 'yes') missing.push('Active Ration Card');
+    enrollTitle: "Make or update your card",
+    enrollSub: "What do you want to do?",
+    opt_new_enrollment: "New card",
+    opt_new_enrollment_d: "First time",
+    opt_add_family_member: "Add family member",
+    opt_add_family_member_d: "Husband, wife, child or dependent",
+    opt_newborn_enrollment: "Add newborn baby",
+    opt_newborn_enrollment_d: "Register a new baby",
+    opt_update_details: "Correct details",
+    opt_update_details_d: "Name, address or mobile",
+    carryDocs: "Carry these {n} documents",
+    whereToGo: "Where to go",
+    where_desk: "Hospital Ayushman Mitra desk",
+    where_csc: "CSC centre near you",
+    confirmNote: "Please confirm the final list at the hospital help desk.",
+    shareWa: "Send on WhatsApp",
+    saveList: "Save this list",
+    chooseOther: "Choose something else",
+    doc_aadhaar_self: "Aadhaar card (your own)",
+    doc_ration_active: "Ration card (Yellow / Orange / Antyodaya) or family ID",
+    doc_photo: "Recent passport-size photo",
+    doc_mobile: "Mobile number in use",
+    doc_aadhaar_member: "Aadhaar card of the new member",
+    doc_ration_with_member: "Ration card with the new member's name",
+    doc_relation_proof: "Proof of relationship (marriage or birth certificate)",
+    doc_family_card: "Family's Ayushman card (if you have one)",
+    doc_birth_cert: "Birth certificate",
+    doc_ration_updated: "Updated ration card",
+    doc_parent_aadhaar: "Parent's Aadhaar card",
+    doc_aadhaar: "Aadhaar card",
+    doc_ayushman_existing: "Your Ayushman card",
+    doc_change_proof: "Proof of the change (address proof or mobile number proof)",
 
-      if (missing.length === 0) {
-        // Has the base documents, just needs the card itself generated.
-        status = 'missing';
-        missing.push('Ayushman Card (can be generated at the hospital Ayushman Mitra desk or nearest Common Service Centre using your Aadhaar & Ration Card)');
-      } else {
-        // Missing a foundational document — cannot proceed yet.
-        status = 'not_eligible';
-      }
-    }
+    readyTitle: "Ready for the hospital?",
+    readySub: "Tap each item once it is in your bag",
+    readyCount: "{n} of {t} ready",
+    readyLeft: "{n} more to go",
+    allReady: "All set! You are ready to go.",
+    clearAll: "Clear all ticks",
+    rd_aadhaar: "Original Aadhaar card",
+    rd_ration: "Original ration card",
+    rd_ayushman: "Ayushman card",
+    rd_mobile: "Mobile linked to Aadhaar / Ayushman card",
+    rd_mobile_h: "An OTP may come on this phone",
+    rd_presence: "Patient must come in person",
 
-    // Non-blocking advisory notes, shown alongside any status.
-    if (answers.allFamilyEnrolled === 'no' || answers.allFamilyEnrolled === 'not_sure') {
-      notes.push('Not all family members may be enrolled yet. Ask the Ayushman Mitra to check your family\u2019s enrollment status.');
-    }
-    if (answers.ageBand === '70_plus') {
-      notes.push('If you are aged 70 or above, you may also be separately eligible for the Ayushman Vay Vandana Card for senior citizens. Ask at the help desk.');
-    }
+    footer: "Ayushman Sahayak is an independent, unofficial guide. It is not linked to the Government of India, the National Health Authority or the Government of Maharashtra. Rules can change — always confirm at the hospital help desk.",
+    fileTitle: "Documents to carry"
+  },
 
-    return { status: status, missing: missing, notes: notes };
+  hi: {
+    appName: "आयुष्मान सहायक",
+    back: "पीछे",
+    listen: "सुनें",
+    stop: "रोकें",
+    chooseLang: "अपनी भाषा चुनें",
+
+    hello: "नमस्ते 🙏",
+    homeTitle: "आज हम आपकी क्या मदद करें?",
+    card1: "क्या मेरा इलाज मुफ़्त हो सकता है?",
+    card1s: "5 आसान सवालों के जवाब दें",
+    card2: "मेरा कार्ड कैसे बनेगा?",
+    card2s: "देखें कौन से कागज़ात चाहिए",
+    card3: "अस्पताल जा रहे हैं?",
+    card3s: "निकलने से पहले सामान जाँचें",
+    helpTitle: "मदद चाहिए? मुफ़्त कॉल करें",
+    pmjayLine: "PMJAY (पूरे भारत में)",
+    mjpjayLine: "MJPJAY (महाराष्ट्र)",
+    or: "या",
+    call: "कॉल करें",
+    homeNote: "यह गाइड तैयारी में मदद करती है। अंतिम जवाब अस्पताल का हेल्प डेस्क (आयुष्मान मित्र / आरोग्य मित्र) देगा।",
+
+    qOf: "सवाल {n} / {t}",
+    q_hasAadhaar: "क्या आपके पास आधार कार्ड है?",
+    q_hasAyushmanCard: "क्या आपके पास आयुष्मान कार्ड है?",
+    q_hasRationCard: "क्या आपके पास चालू राशन कार्ड है?",
+    h_hasRationCard: "पीला, केसरिया या अंत्योदय कार्ड",
+    q_ageBand: "मरीज़ की उम्र कितनी है?",
+    q_allFamilyEnrolled: "क्या परिवार के सभी सदस्य कार्ड में जुड़े हैं?",
+    yes: "हाँ",
+    no: "नहीं",
+    notSure: "पता नहीं",
+    age_under_18: "बच्चा",
+    age_18_59: "वयस्क",
+    age_60_69: "बुज़ुर्ग",
+    age_70_plus: "70 या ज़्यादा",
+
+    res_eligible_t: "अच्छी खबर! आप संभवतः पात्र हैं",
+    res_eligible_s: "आपको PMJAY / MJPJAY में कैशलेस (बिना पैसे दिए) इलाज मिल सकता है।",
+    res_missing_t: "बस थोड़ा बाकी!",
+    res_missing_s: "पहले आयुष्मान कार्ड बनवाना होगा।",
+    res_not_eligible_t: "पहले ये कागज़ात बनवाएँ",
+    res_not_eligible_s: "कार्ड बनवाने के लिए ये ज़रूरी हैं।",
+    youNeed: "आपको चाहिए",
+    nextSteps: "अब क्या करें",
+    goodToKnow: "ज़रूरी जानकारी",
+    need_aadhaar: "आधार कार्ड",
+    need_aadhaar_w: "यहाँ बनवाएँ: आधार सेवा केंद्र",
+    need_ration: "राशन कार्ड",
+    need_ration_w: "यहाँ बनवाएँ: राशन कार्यालय",
+    need_ayushman: "आयुष्मान कार्ड",
+    need_ayushman_w: "अस्पताल के आयुष्मान मित्र डेस्क या CSC केंद्र पर बनता है",
+    st_el_1: "आयुष्मान कार्ड और आधार कार्ड साथ लें",
+    st_el_2: "अस्पताल में आयुष्मान मित्र / आरोग्य मित्र डेस्क पर जाएँ",
+    st_el_3: "वे आपका कार्ड जाँचेंगे",
+    st_mi_1: "आधार कार्ड और राशन कार्ड साथ लें",
+    st_mi_2: "अस्पताल के आयुष्मान मित्र डेस्क या नज़दीकी CSC केंद्र पर जाएँ",
+    st_mi_3: "वहाँ अपना आयुष्मान कार्ड बनवाएँ",
+    st_ne_aadhaar: "आधार सेवा केंद्र जाकर आधार कार्ड बनवाएँ",
+    st_ne_ration: "राशन कार्यालय जाकर राशन कार्ड बनवाएँ",
+    st_ne_last: "ये बनने के बाद, यहाँ फिर से जाँचें",
+    note_family: "परिवार के कुछ सदस्य शायद अभी जुड़े नहीं हैं। आयुष्मान मित्र से जाँच करवाएँ।",
+    note_vayVandana: "उम्र 70 या ज़्यादा? आपको वरिष्ठ नागरिकों का आयुष्मान वय वंदना कार्ड भी मिल सकता है। हेल्प डेस्क पर पूछें।",
+    finalNote: "अंतिम जवाब अस्पताल का हेल्प डेस्क देगा।",
+    home: "मुख्य पेज",
+    startAgain: "फिर से शुरू करें",
+
+    enrollTitle: "कार्ड बनवाएँ या सुधारें",
+    enrollSub: "आप क्या करना चाहते हैं?",
+    opt_new_enrollment: "नया कार्ड",
+    opt_new_enrollment_d: "पहली बार",
+    opt_add_family_member: "परिवार का सदस्य जोड़ें",
+    opt_add_family_member_d: "पति, पत्नी, बच्चा या आश्रित",
+    opt_newborn_enrollment: "नवजात शिशु जोड़ें",
+    opt_newborn_enrollment_d: "नए बच्चे का नाम जुड़वाएँ",
+    opt_update_details: "जानकारी सुधारें",
+    opt_update_details_d: "नाम, पता या मोबाइल",
+    carryDocs: "ये {n} कागज़ात साथ लाएँ",
+    whereToGo: "कहाँ जाएँ",
+    where_desk: "अस्पताल का आयुष्मान मित्र डेस्क",
+    where_csc: "नज़दीकी CSC केंद्र",
+    confirmNote: "अंतिम सूची अस्पताल के हेल्प डेस्क पर ज़रूर पक्की करें।",
+    shareWa: "WhatsApp पर भेजें",
+    saveList: "यह सूची सेव करें",
+    chooseOther: "कुछ और चुनें",
+    doc_aadhaar_self: "आधार कार्ड (अपना)",
+    doc_ration_active: "राशन कार्ड (पीला / केसरिया / अंत्योदय) या परिवार पहचान पत्र",
+    doc_photo: "हाल की पासपोर्ट साइज़ फ़ोटो",
+    doc_mobile: "चालू मोबाइल नंबर",
+    doc_aadhaar_member: "नए सदस्य का आधार कार्ड",
+    doc_ration_with_member: "नए सदस्य के नाम वाला राशन कार्ड",
+    doc_relation_proof: "रिश्ते का प्रमाण (विवाह या जन्म प्रमाणपत्र)",
+    doc_family_card: "परिवार का आयुष्मान कार्ड (अगर हो)",
+    doc_birth_cert: "जन्म प्रमाणपत्र",
+    doc_ration_updated: "अपडेट किया हुआ राशन कार्ड",
+    doc_parent_aadhaar: "माता या पिता का आधार कार्ड",
+    doc_aadhaar: "आधार कार्ड",
+    doc_ayushman_existing: "आपका आयुष्मान कार्ड",
+    doc_change_proof: "बदलाव का प्रमाण (पते का प्रमाण या मोबाइल नंबर का प्रमाण)",
+
+    readyTitle: "अस्पताल के लिए तैयार?",
+    readySub: "जो चीज़ बैग में रख ली, उस पर टैप करें",
+    readyCount: "{t} में से {n} तैयार",
+    readyLeft: "{n} और बाकी",
+    allReady: "सब तैयार! अब आप जा सकते हैं।",
+    clearAll: "सभी निशान हटाएँ",
+    rd_aadhaar: "ओरिजिनल आधार कार्ड",
+    rd_ration: "ओरिजिनल राशन कार्ड",
+    rd_ayushman: "आयुष्मान कार्ड",
+    rd_mobile: "आधार / आयुष्मान से जुड़ा मोबाइल",
+    rd_mobile_h: "इस फ़ोन पर OTP आ सकता है",
+    rd_presence: "मरीज़ को खुद आना होगा",
+
+    footer: "आयुष्मान सहायक एक स्वतंत्र, अनौपचारिक गाइड है। यह भारत सरकार, राष्ट्रीय स्वास्थ्य प्राधिकरण या महाराष्ट्र सरकार से जुड़ा नहीं है। नियम बदल सकते हैं — हमेशा अस्पताल के हेल्प डेस्क पर पक्का करें।",
+    fileTitle: "साथ ले जाने वाले कागज़ात"
+  },
+
+  mr: {
+    appName: "आयुष्मान सहायक",
+    back: "मागे",
+    listen: "ऐका",
+    stop: "थांबवा",
+    chooseLang: "तुमची भाषा निवडा",
+
+    hello: "नमस्कार 🙏",
+    homeTitle: "आज आम्ही तुम्हाला कशी मदत करू?",
+    card1: "माझे उपचार मोफत होऊ शकतात का?",
+    card1s: "5 सोप्या प्रश्नांची उत्तरे द्या",
+    card2: "माझे कार्ड कसे बनेल?",
+    card2s: "कोणती कागदपत्रे लागतात ते पहा",
+    card3: "रुग्णालयात जात आहात?",
+    card3s: "निघण्यापूर्वी सामान तपासा",
+    helpTitle: "मदत हवी आहे? मोफत कॉल करा",
+    pmjayLine: "PMJAY (संपूर्ण भारत)",
+    mjpjayLine: "MJPJAY (महाराष्ट्र)",
+    or: "किंवा",
+    call: "कॉल करा",
+    homeNote: "हे मार्गदर्शक तयारीसाठी मदत करते. अंतिम उत्तर रुग्णालयातील मदत कक्ष (आयुष्मान मित्र / आरोग्य मित्र) देईल.",
+
+    qOf: "प्रश्न {n} / {t}",
+    q_hasAadhaar: "तुमच्याकडे आधार कार्ड आहे का?",
+    q_hasAyushmanCard: "तुमच्याकडे आयुष्मान कार्ड आहे का?",
+    q_hasRationCard: "तुमच्याकडे चालू रेशन कार्ड आहे का?",
+    h_hasRationCard: "पिवळे, केशरी किंवा अंत्योदय कार्ड",
+    q_ageBand: "रुग्णाचे वय किती आहे?",
+    q_allFamilyEnrolled: "कुटुंबातील सर्व सदस्य कार्डमध्ये जोडले आहेत का?",
+    yes: "हो",
+    no: "नाही",
+    notSure: "माहीत नाही",
+    age_under_18: "मूल",
+    age_18_59: "प्रौढ",
+    age_60_69: "ज्येष्ठ",
+    age_70_plus: "70 किंवा जास्त",
+
+    res_eligible_t: "आनंदाची बातमी! तुम्ही बहुधा पात्र आहात",
+    res_eligible_s: "तुम्हाला PMJAY / MJPJAY अंतर्गत कॅशलेस (पैसे न भरता) उपचार मिळू शकतात.",
+    res_missing_t: "जवळजवळ झाले!",
+    res_missing_s: "आधी आयुष्मान कार्ड बनवावे लागेल.",
+    res_not_eligible_t: "आधी ही कागदपत्रे मिळवा",
+    res_not_eligible_s: "कार्ड बनवण्यासाठी ही आवश्यक आहेत.",
+    youNeed: "तुम्हाला हवे",
+    nextSteps: "पुढे काय करावे",
+    goodToKnow: "महत्त्वाची माहिती",
+    need_aadhaar: "आधार कार्ड",
+    need_aadhaar_w: "येथे मिळवा: आधार सेवा केंद्र",
+    need_ration: "रेशन कार्ड",
+    need_ration_w: "येथे मिळवा: रेशन (शिधावाटप) कार्यालय",
+    need_ayushman: "आयुष्मान कार्ड",
+    need_ayushman_w: "रुग्णालयातील आयुष्मान मित्र कक्षात किंवा CSC केंद्रात बनते",
+    st_el_1: "आयुष्मान कार्ड आणि आधार कार्ड सोबत घ्या",
+    st_el_2: "रुग्णालयातील आयुष्मान मित्र / आरोग्य मित्र कक्षात जा",
+    st_el_3: "ते तुमचे कार्ड तपासतील",
+    st_mi_1: "आधार कार्ड आणि रेशन कार्ड सोबत घ्या",
+    st_mi_2: "रुग्णालयातील आयुष्मान मित्र कक्षात किंवा जवळच्या CSC केंद्रात जा",
+    st_mi_3: "तिथे तुमचे आयुष्मान कार्ड बनवून घ्या",
+    st_ne_aadhaar: "आधार सेवा केंद्रात जाऊन आधार कार्ड मिळवा",
+    st_ne_ration: "रेशन कार्यालयात जाऊन रेशन कार्ड मिळवा",
+    st_ne_last: "ही मिळाल्यानंतर, येथे पुन्हा तपासा",
+    note_family: "कुटुंबातील काही सदस्य कदाचित अजून जोडलेले नाहीत. आयुष्मान मित्रांकडून तपासून घ्या.",
+    note_vayVandana: "वय 70 किंवा जास्त? तुम्हाला ज्येष्ठ नागरिकांसाठीचे आयुष्मान वय वंदना कार्डही मिळू शकते. मदत कक्षात विचारा.",
+    finalNote: "अंतिम उत्तर रुग्णालयातील मदत कक्ष देईल.",
+    home: "मुख्य पान",
+    startAgain: "पुन्हा सुरू करा",
+
+    enrollTitle: "कार्ड बनवा किंवा दुरुस्त करा",
+    enrollSub: "तुम्हाला काय करायचे आहे?",
+    opt_new_enrollment: "नवीन कार्ड",
+    opt_new_enrollment_d: "पहिल्यांदा",
+    opt_add_family_member: "कुटुंबातील सदस्य जोडा",
+    opt_add_family_member_d: "पती, पत्नी, मूल किंवा अवलंबित",
+    opt_newborn_enrollment: "नवजात बाळ जोडा",
+    opt_newborn_enrollment_d: "बाळाची नोंद करा",
+    opt_update_details: "माहिती दुरुस्त करा",
+    opt_update_details_d: "नाव, पत्ता किंवा मोबाइल",
+    carryDocs: "ही {n} कागदपत्रे सोबत आणा",
+    whereToGo: "कुठे जावे",
+    where_desk: "रुग्णालयातील आयुष्मान मित्र कक्ष",
+    where_csc: "जवळचे CSC केंद्र",
+    confirmNote: "अंतिम यादी रुग्णालयातील मदत कक्षात नक्की तपासून घ्या.",
+    shareWa: "WhatsApp वर पाठवा",
+    saveList: "ही यादी सेव्ह करा",
+    chooseOther: "दुसरे काहीतरी निवडा",
+    doc_aadhaar_self: "आधार कार्ड (स्वतःचे)",
+    doc_ration_active: "रेशन कार्ड (पिवळे / केशरी / अंत्योदय) किंवा कुटुंब ओळखपत्र",
+    doc_photo: "अलीकडील पासपोर्ट आकाराचा फोटो",
+    doc_mobile: "चालू मोबाइल नंबर",
+    doc_aadhaar_member: "नवीन सदस्याचे आधार कार्ड",
+    doc_ration_with_member: "नवीन सदस्याचे नाव असलेले रेशन कार्ड",
+    doc_relation_proof: "नात्याचा पुरावा (विवाह किंवा जन्म प्रमाणपत्र)",
+    doc_family_card: "कुटुंबाचे आयुष्मान कार्ड (असल्यास)",
+    doc_birth_cert: "जन्म दाखला",
+    doc_ration_updated: "अद्ययावत रेशन कार्ड",
+    doc_parent_aadhaar: "आई किंवा वडिलांचे आधार कार्ड",
+    doc_aadhaar: "आधार कार्ड",
+    doc_ayushman_existing: "तुमचे आयुष्मान कार्ड",
+    doc_change_proof: "बदलाचा पुरावा (पत्त्याचा पुरावा किंवा मोबाइल नंबरचा पुरावा)",
+
+    readyTitle: "रुग्णालयासाठी तयार?",
+    readySub: "जी वस्तू बॅगेत ठेवली, तिच्यावर टॅप करा",
+    readyCount: "{t} पैकी {n} तयार",
+    readyLeft: "अजून {n} बाकी",
+    allReady: "सर्व तयार! आता तुम्ही जाऊ शकता.",
+    clearAll: "सर्व खुणा काढा",
+    rd_aadhaar: "मूळ आधार कार्ड",
+    rd_ration: "मूळ रेशन कार्ड",
+    rd_ayushman: "आयुष्मान कार्ड",
+    rd_mobile: "आधार / आयुष्मानशी जोडलेला मोबाइल",
+    rd_mobile_h: "या फोनवर OTP येऊ शकतो",
+    rd_presence: "रुग्णाने स्वतः यायला हवे",
+
+    footer: "आयुष्मान सहायक हे एक स्वतंत्र, अनौपचारिक मार्गदर्शक आहे. याचा भारत सरकार, राष्ट्रीय आरोग्य प्राधिकरण किंवा महाराष्ट्र शासनाशी संबंध नाही. नियम बदलू शकतात — नेहमी रुग्णालयातील मदत कक्षात खात्री करा.",
+    fileTitle: "सोबत न्यायची कागदपत्रे"
   }
+};
 
-  /*
-    ---------------------------------------------------------------------------
-    SUPABASE INTEGRATION NOTES (for future iterations — not required for MVP)
-    ---------------------------------------------------------------------------
-    1. Add the Supabase JS client via a <script type="module"> tag or bundler.
-    2. Initialise once:
-         const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    3. Replace CHECKLIST_DATA with an async loader, e.g.:
-         async function loadChecklists() {
-           const { data } = await supabase.from('document_checklists').select('*');
-           return data; // shape it to match CHECKLIST_DATA's keys before use
-         }
-    4. Replace evaluateEligibility()'s body with a call to a Supabase Edge
-       Function (or a rules table) while keeping the same function signature
-       — evaluateEligibility(answers) => { status, missing, notes } — so none
-       of the rendering code in this file needs to change.
-    5. Visit-readiness state could be persisted per-patient in a Supabase
-       table keyed by a session/phone identifier if a "resume later" feature
-       is ever needed.
-    ---------------------------------------------------------------------------
-  */
+var LANG_INFO = {
+  en: { name: "English", en: "English", glyph: "A", color: "#1A5FB4", speech: "en-IN" },
+  hi: { name: "हिंदी",   en: "Hindi",   glyph: "अ", color: "#E07C00", speech: "hi-IN" },
+  mr: { name: "मराठी",  en: "Marathi", glyph: "म", color: "#138808", speech: "mr-IN" }
+};
 
 
-  /* ==========================================================================
-     VIEW / NAVIGATION MANAGEMENT
-     ========================================================================== */
-  var HOME_VIEW_ID = 'view-home';
+/* ============================================================================
+   2. PICTURES (simple drawings, no image files needed)
+   ============================================================================ */
+function person(cx, headY, r, bodyTop, w, bottom, color) {
+  return '<circle cx="' + cx + '" cy="' + headY + '" r="' + r + '" fill="' + color + '"/>' +
+    '<path d="M' + (cx - w) + ' ' + bottom + 'V' + (bodyTop + w) + 'a' + w + ' ' + w + ' 0 0 1 ' + (2 * w) + ' 0V' + bottom + 'z" fill="' + color + '"/>';
+}
+function svg64(inner) { return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+function svg24(inner, sw) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2.4) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+var DOC_BASE = '<path d="M14 6h25l12 12v40H14z" fill="#fff" stroke="#1A5FB4" stroke-width="3" stroke-linejoin="round"/><path d="M39 6v12h12" fill="none" stroke="#1A5FB4" stroke-width="3" stroke-linejoin="round"/>';
+var PLUS_BADGE = '<circle cx="50" cy="16" r="11" fill="#138808" stroke="#fff" stroke-width="2.5"/><path d="M50 10.5v11M44.5 16h11" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>';
 
-  function showView(viewId) {
-    var views = document.querySelectorAll('.view');
-    for (var i = 0; i < views.length; i++) {
-      views[i].hidden = (views[i].id !== viewId);
-    }
-    document.getElementById('backButton').classList.toggle('is-visible', viewId !== HOME_VIEW_ID);
+var ICON = {
+  aadhaar: svg64(
+    '<rect x="5" y="13" width="54" height="38" rx="6" fill="#fff" stroke="#1A5FB4" stroke-width="3"/>' +
+    '<path d="M6.5 19a5 5 0 0 1 5-4.5h41a5 5 0 0 1 5 4.5v3h-51z" fill="#FF9933"/>' +
+    '<circle cx="19" cy="32" r="5.5" fill="#1A5FB4"/><path d="M10.5 46c0-5 3.8-8.5 8.5-8.5s8.5 3.5 8.5 8.5z" fill="#1A5FB4"/>' +
+    '<rect x="32" y="29" width="21" height="3.5" rx="1.75" fill="#9AA8BA"/><rect x="32" y="36" width="16" height="3.5" rx="1.75" fill="#9AA8BA"/><rect x="32" y="43" width="11" height="3.5" rx="1.75" fill="#138808"/>'),
+  ayushman: svg64(
+    '<rect x="5" y="13" width="54" height="38" rx="6" fill="#fff" stroke="#138808" stroke-width="3"/>' +
+    '<path d="M6.5 19a5 5 0 0 1 5-4.5h41a5 5 0 0 1 5 4.5v3h-51z" fill="#138808"/>' +
+    '<circle cx="19" cy="36" r="9" fill="#1A5FB4"/><path d="M19 31v10M14 36h10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<rect x="33" y="30" width="20" height="3.5" rx="1.75" fill="#9AA8BA"/><rect x="33" y="37" width="15" height="3.5" rx="1.75" fill="#9AA8BA"/><rect x="33" y="44" width="10" height="3.5" rx="1.75" fill="#FF9933"/>'),
+  ration: svg64(
+    '<rect x="13" y="7" width="38" height="50" rx="5" fill="#FFD27A" stroke="#E07C00" stroke-width="3"/>' +
+    '<rect x="13" y="7" width="8" height="50" rx="3" fill="#E07C00"/>' +
+    '<path d="M37 49V19" stroke="#8A5A00" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<g fill="#8A5A00"><ellipse cx="33.5" cy="26" rx="2.8" ry="5" transform="rotate(-35 33.5 26)"/><ellipse cx="40.5" cy="26" rx="2.8" ry="5" transform="rotate(35 40.5 26)"/>' +
+    '<ellipse cx="33.5" cy="34" rx="2.8" ry="5" transform="rotate(-35 33.5 34)"/><ellipse cx="40.5" cy="34" rx="2.8" ry="5" transform="rotate(35 40.5 34)"/>' +
+    '<ellipse cx="37" cy="18" rx="2.6" ry="4.6"/></g>'),
+  family: svg64(person(16, 20, 6.5, 30, 9.5, 57, '#1A5FB4') + person(48, 20, 6.5, 30, 9.5, 57, '#138808') + person(32, 33, 5, 41, 7, 57, '#FF9933')),
+  child:  svg64(person(32, 27, 7.5, 38, 10.5, 60, '#FF9933')),
+  adult:  svg64(person(32, 15, 8.5, 27, 14, 60, '#1A5FB4')),
+  senior: svg64(person(32, 15, 8.5, 27, 14, 60, '#138808')),
+  elder:  svg64(person(27, 15, 8.5, 27, 13, 60, '#6B7A90') + '<path d="M22 11c2-4 8.5-4 10 0" stroke="#D9DEE5" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M36 39l11-5" stroke="#6B7A90" stroke-width="4.5" stroke-linecap="round"/><path d="M48 33v27" stroke="#8A5A00" stroke-width="3.5" stroke-linecap="round"/><path d="M48 34c0-4.5-6-4.5-6-.5" stroke="#8A5A00" stroke-width="3.5" fill="none" stroke-linecap="round"/>'),
+  hospital: svg64(
+    '<path d="M8 57V25l24-15 24 15v32z" fill="#fff" stroke="#1A5FB4" stroke-width="3" stroke-linejoin="round"/>' +
+    '<rect x="24.5" y="20" width="15" height="15" rx="3.5" fill="#138808"/><path d="M32 23v9M27.5 27.5h9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<rect x="26" y="43" width="12" height="14" rx="2" fill="#1A5FB4"/><rect x="13" y="39" width="8" height="7" rx="1.5" fill="#9AA8BA"/><rect x="43" y="39" width="8" height="7" rx="1.5" fill="#9AA8BA"/>'),
+  desk: svg64(person(32, 14, 7, 24, 11, 46, '#138808') + '<rect x="7" y="40" width="50" height="17" rx="3" fill="#1A5FB4"/><rect x="26" y="45" width="12" height="3.5" rx="1.75" fill="#fff"/>'),
+  office: svg64(
+    '<path d="M5 22L32 7l27 15z" fill="#138808"/><rect x="10" y="22" width="44" height="35" fill="#fff" stroke="#138808" stroke-width="3"/>' +
+    '<g fill="#9AA8BA"><rect x="15" y="28" width="8" height="7" rx="1"/><rect x="28" y="28" width="8" height="7" rx="1"/><rect x="41" y="28" width="8" height="7" rx="1"/><rect x="15" y="40" width="8" height="7" rx="1"/><rect x="41" y="40" width="8" height="7" rx="1"/></g>' +
+    '<rect x="28" y="41" width="8" height="16" rx="1" fill="#138808"/>'),
+  phone: svg64(
+    '<rect x="18" y="5" width="28" height="54" rx="6" fill="#1A5FB4"/><rect x="22" y="12" width="20" height="37" rx="2" fill="#fff"/><circle cx="32" cy="54" r="2.4" fill="#fff"/>' +
+    '<rect x="24.5" y="25" width="15" height="10" rx="2.5" fill="#E8F0FB"/><g fill="#1A5FB4"><circle cx="28" cy="30" r="1.7"/><circle cx="32" cy="30" r="1.7"/><circle cx="36" cy="30" r="1.7"/></g>'),
+  photo: svg64(
+    '<rect x="12" y="6" width="40" height="52" rx="4" fill="#fff" stroke="#1A5FB4" stroke-width="3"/><rect x="18" y="12" width="28" height="35" rx="2" fill="#E8F0FB"/>' +
+    '<circle cx="32" cy="24" r="6" fill="#1A5FB4"/><path d="M21 47c0-7 5-11 11-11s11 4 11 11z" fill="#1A5FB4"/>'),
+  birth: svg64(DOC_BASE + '<circle cx="29" cy="25" r="6.5" fill="#FFD27A" stroke="#E07C00" stroke-width="2"/><path d="M29 18.5c-2.5 0-3 3-.5 3.5" stroke="#E07C00" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<rect x="20" y="37" width="18" height="3" rx="1.5" fill="#9AA8BA"/><rect x="20" y="43" width="12" height="3" rx="1.5" fill="#9AA8BA"/>' +
+    '<circle cx="45" cy="49" r="8" fill="#138808"/><path d="M41.5 49l2.5 2.5 5-5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  relation: svg64(DOC_BASE + '<circle cx="28" cy="30" r="6.5" fill="none" stroke="#FF9933" stroke-width="3.5"/><circle cx="37" cy="30" r="6.5" fill="none" stroke="#E07C00" stroke-width="3.5"/>' +
+    '<rect x="20" y="43" width="24" height="3" rx="1.5" fill="#9AA8BA"/><rect x="20" y="49" width="16" height="3" rx="1.5" fill="#9AA8BA"/>'),
+  change: svg64(DOC_BASE + '<rect x="20" y="24" width="22" height="3" rx="1.5" fill="#9AA8BA"/><rect x="20" y="31" width="16" height="3" rx="1.5" fill="#9AA8BA"/><rect x="20" y="38" width="12" height="3" rx="1.5" fill="#9AA8BA"/>' +
+    '<path d="M36 54l15-15 6 6-15 15h-6z" fill="#FF9933" stroke="#E07C00" stroke-width="2" stroke-linejoin="round"/>'),
+  baby: svg64(
+    '<circle cx="32" cy="35" r="21" fill="#FFE0B8" stroke="#E07C00" stroke-width="2.5"/><path d="M32 14c-5 0-6 6-1 7" stroke="#E07C00" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="24.5" cy="33" r="2.6" fill="#5B3A00"/><circle cx="39.5" cy="33" r="2.6" fill="#5B3A00"/><path d="M26 42c3 4 9 4 12 0" stroke="#5B3A00" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="19.5" cy="40" r="3" fill="#FFB38A"/><circle cx="44.5" cy="40" r="3" fill="#FFB38A"/>'),
+  addPerson: svg64(person(28, 20, 8.5, 32, 14, 60, '#1A5FB4') + PLUS_BADGE),
+  newCard: svg64(
+    '<rect x="4" y="20" width="48" height="34" rx="5" fill="#fff" stroke="#138808" stroke-width="3"/><path d="M5.5 26a4.5 4.5 0 0 1 4.5-4.5h36a4.5 4.5 0 0 1 4.5 4.5v2.5h-45z" fill="#138808"/>' +
+    '<circle cx="17" cy="41" r="7.5" fill="#1A5FB4"/><path d="M17 37v8M13 41h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="29" y="36" width="17" height="3.2" rx="1.6" fill="#9AA8BA"/><rect x="29" y="43" width="11" height="3.2" rx="1.6" fill="#9AA8BA"/>' +
+    PLUS_BADGE),
+  walk: svg64(person(24, 15, 8.5, 27, 13, 60, '#1A5FB4') + '<path d="M48 10c-5.5 0-9.5 4-9.5 9.5 0 7.5 9.5 16 9.5 16s9.5-8.5 9.5-16c0-5.5-4-9.5-9.5-9.5z" fill="#FF9933"/><circle cx="48" cy="19.5" r="3.6" fill="#fff"/>'),
+  shield: svg64('<path d="M32 5l22 8v16c0 14-9.5 24-22 29C19.5 53 10 43 10 29V13z" fill="#1A5FB4"/><path d="M21 31l8 8 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  bag: svg64('<path d="M24 17v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5" fill="none" stroke="#E07C00" stroke-width="3.5"/><rect x="7" y="16" width="50" height="40" rx="8" fill="#FF9933"/><path d="M32 26v20M22 36h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
+  yes: svg64('<circle cx="32" cy="32" r="28" fill="#138808"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  no:  svg64('<circle cx="32" cy="32" r="28" fill="#C62828"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
+  unsure: svg64('<circle cx="32" cy="32" r="28" fill="#8A94A6"/><path d="M24.5 25a7.5 7.5 0 1 1 10.5 6.9c-2 .9-3 2.4-3 4.6v1.5" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="32" cy="47" r="3.6" fill="#fff"/>'),
+  clock: svg64('<circle cx="32" cy="32" r="28" fill="#E07C00"/><path d="M32 16v17l11 7" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  alert: svg64('<circle cx="32" cy="32" r="28" fill="#C62828"/><path d="M32 16v21" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="47" r="4" fill="#fff"/>'),
+  info: svg64('<circle cx="32" cy="32" r="26" fill="#1A5FB4"/><circle cx="32" cy="20" r="4" fill="#fff"/><path d="M32 30v16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'),
+  refresh: svg64('<circle cx="32" cy="32" r="26" fill="#1A5FB4"/><path d="M44 31a12 12 0 1 1-3.5-8.5" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M42 14v9h-9" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  language: svg64('<circle cx="32" cy="32" r="26" fill="#1A5FB4"/><text x="22" y="40" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="Arial, sans-serif">A</text><text x="42" y="41" text-anchor="middle" font-size="21" font-weight="800" fill="#FFD27A" font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">अ</text>'),
+  brand: svg64('<circle cx="32" cy="32" r="30" fill="#1A5FB4"/><path d="M32 18v28M18 32h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'),
 
-    // Move focus to the new view's top for keyboard & screen-reader users,
-    // and scroll it into view.
-    var target = document.getElementById(viewId);
-    if (target) {
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    }
-    window.scrollTo(0, 0);
+  // small line icons for buttons
+  back: svg24('<path d="M15 5l-7 7 7 7"/>', 2.8),
+  home: svg24('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),
+  next: svg24('<path d="M9 5l7 7-7 7"/>', 2.8),
+  speaker: svg24('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),
+  stopIc: svg24('<rect x="6" y="6" width="12" height="12" rx="2"/>'),
+  call: svg24('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', 2.2),
+  download: svg24('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
+  chat: svg24('<path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/>'),
+  redo: svg24('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
+  tick: svg24('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3.4),
+  list: svg24('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>', 3),
+  idea: svg24('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', 2.2),
+  pin: svg24('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')
+};
+
+
+/* ============================================================================
+   3. DATA LAYER
+   ----------------------------------------------------------------------------
+   Plain JavaScript objects so the site needs no backend. Each block can later
+   be swapped for a Supabase fetch without touching the screens below — see
+   "SUPABASE INTEGRATION NOTES". Text is stored as keys into T (section 1) so
+   every list shows in the chosen language.
+   ============================================================================ */
+
+// ---- Eligibility questions, one per screen ---------------------------------
+var QUESTIONS = [
+  { key: 'hasAadhaar',        type: 'yn',  icon: 'aadhaar',  tint: 'tint-blue' },
+  { key: 'hasAyushmanCard',   type: 'yn',  icon: 'ayushman', tint: 'tint-green' },
+  { key: 'hasRationCard',     type: 'yn',  icon: 'ration',   tint: 'tint-saffron', hint: true },
+  { key: 'ageBand',           type: 'age' },
+  { key: 'allFamilyEnrolled', type: 'ynu', icon: 'family',   tint: 'tint-blue' }
+];
+var AGE_OPTIONS = [
+  { val: 'under_18', range: '0–17',  icon: 'child',  tint: 'tint-saffron' },
+  { val: '18_59',    range: '18–59', icon: 'adult',  tint: 'tint-blue' },
+  { val: '60_69',    range: '60–69', icon: 'senior', tint: 'tint-green' },
+  { val: '70_plus',  range: '70+',   icon: 'elder',  tint: 'tint-grey' }
+];
+
+// ---- Enrollment document checklists, keyed by option -----------------------
+var CHECKLIST_ORDER = ['new_enrollment', 'add_family_member', 'newborn_enrollment', 'update_details'];
+var CHECKLIST_DATA = {
+  new_enrollment: {
+    icon: 'newCard', tint: 'tint-green',
+    items: [
+      { text: 'doc_aadhaar_self',  icon: 'aadhaar' },
+      { text: 'doc_ration_active', icon: 'ration' },
+      { text: 'doc_photo',         icon: 'photo' },
+      { text: 'doc_mobile',        icon: 'phone' }
+    ]
+  },
+  add_family_member: {
+    icon: 'addPerson', tint: 'tint-blue',
+    items: [
+      { text: 'doc_aadhaar_member',     icon: 'aadhaar' },
+      { text: 'doc_ration_with_member', icon: 'ration' },
+      { text: 'doc_relation_proof',     icon: 'relation' },
+      { text: 'doc_family_card',        icon: 'ayushman' }
+    ]
+  },
+  newborn_enrollment: {
+    icon: 'baby', tint: 'tint-saffron',
+    items: [
+      { text: 'doc_birth_cert',     icon: 'birth' },
+      { text: 'doc_ration_updated', icon: 'ration' },
+      { text: 'doc_parent_aadhaar', icon: 'aadhaar' }
+    ]
+  },
+  update_details: {
+    icon: 'change', tint: 'tint-grey',
+    items: [
+      { text: 'doc_aadhaar',           icon: 'aadhaar' },
+      { text: 'doc_ayushman_existing', icon: 'ayushman' },
+      { text: 'doc_change_proof',      icon: 'change' }
+    ]
   }
+};
 
-  document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('[data-goto]');
-    if (trigger) showView(trigger.getAttribute('data-goto'));
-  });
+// ---- Visit readiness checklist ----------------------------------------------
+var READINESS_ITEMS = [
+  { id: 'aadhaar',  icon: 'aadhaar',  tint: 'tint-blue' },
+  { id: 'ration',   icon: 'ration',   tint: 'tint-saffron' },
+  { id: 'ayushman', icon: 'ayushman', tint: 'tint-green' },
+  { id: 'mobile',   icon: 'phone',    tint: 'tint-blue', hint: true },
+  { id: 'presence', icon: 'walk',     tint: 'tint-saffron' }
+];
 
-  document.getElementById('backButton').addEventListener('click', function () {
-    showView(HOME_VIEW_ID);
-    // Reset any sub-panels so returning users see a clean starting state.
-    resetEligibilityView();
-    resetEnrollmentView();
-  });
+// ---- Helplines ----------------------------------------------------------------
+var HELPLINES = [
+  { main: '14555',  alt: '1800-111-565',  label: 'pmjayLine' },
+  { main: '155388', alt: '1800-233-2200', label: 'mjpjayLine' }
+];
 
+/**
+ * ---- Eligibility rule engine ---------------------------------------------------
+ * Same rules as before, kept as one pure function so they can be edited or
+ * replaced (e.g. by a Supabase rules table) without touching any screen code.
+ * Returns keys (not sentences) so the result can be shown in any language.
+ *
+ * @param {Object} answers - { hasAadhaar, hasAyushmanCard, hasRationCard, ageBand, allFamilyEnrolled }
+ * @returns {{status: 'eligible'|'missing'|'not_eligible', missing: string[], notes: string[]}}
+ *          missing: 'aadhaar' | 'ration' | 'ayushman'    notes: 'family' | 'vayVandana'
+ */
+function evaluateEligibility(answers) {
+  var missing = [];
+  var notes = [];
+  var status;
 
-  /* ==========================================================================
-     ELIGIBILITY CHECKER
-     ========================================================================== */
-  var eligibilityForm = document.getElementById('eligibilityForm');
-  var eligibilityFormPanel = document.getElementById('eligibilityFormPanel');
-  var eligibilityResultPanel = document.getElementById('eligibilityResultPanel');
-  var eligibilityError = document.getElementById('eligibilityError');
-
-  var RESULT_CONTENT = {
-    eligible: {
-      className: 'eligible',
-      title: '✅ Likely Eligible',
-      intro: 'Good news — based on your answers, you are likely eligible for cashless treatment under PMJAY / MJPJAY.'
-    },
-    missing: {
-      className: 'missing',
-      title: '⚠️ Missing Documents',
-      intro: 'You may be eligible, but the following still needs to be completed:'
-    },
-    not_eligible: {
-      className: 'not-eligible',
-      title: '❌ Not Currently Eligible',
-      intro: 'You will need to complete the following before you can be enrolled:'
-    }
-  };
-
-  eligibilityForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    if (!eligibilityForm.checkValidity()) {
-      eligibilityError.hidden = false;
-      eligibilityForm.reportValidity();
-      return;
-    }
-    eligibilityError.hidden = true;
-
-    var formData = new FormData(eligibilityForm);
-    var answers = {
-      hasAadhaar: formData.get('hasAadhaar'),
-      hasAyushmanCard: formData.get('hasAyushmanCard'),
-      hasRationCard: formData.get('hasRationCard'),
-      ageBand: formData.get('ageBand'),
-      allFamilyEnrolled: formData.get('allFamilyEnrolled')
-    };
-
-    var result = evaluateEligibility(answers);
-    renderEligibilityResult(result);
-
-    eligibilityFormPanel.hidden = true;
-    eligibilityResultPanel.hidden = false;
-  });
-
-  function renderEligibilityResult(result) {
-    var content = RESULT_CONTENT[result.status];
-    var html = '';
-    html += '<div class="result-card ' + content.className + '">';
-    html += '  <h3 class="result-title">' + content.title + '</h3>';
-    html += '  <div class="result-body">';
-    html += '    <p>' + content.intro + '</p>';
-
-    if (result.missing.length) {
-      html += '<ul class="result-list">';
-      for (var i = 0; i < result.missing.length; i++) {
-        html += '<li>' + escapeHtml(result.missing[i]) + '</li>';
-      }
-      html += '</ul>';
-    }
-
-    if (result.status === 'eligible') {
-      html += '<p>Carry your Ayushman Card and Aadhaar Card to the hospital help desk (Ayushman Mitra) for verification.</p>';
-    } else if (result.status === 'missing') {
-      html += '<p>Visit your nearest Common Service Centre or the hospital\u2019s Ayushman Mitra desk with your Aadhaar and Ration Card to complete this step.</p>';
-    } else {
-      html += '<p>An Aadhaar Card (and an active Ration Card) are required as identity/family proof under this scheme. Please visit your nearest Aadhaar Seva Kendra or ration office first.</p>';
-    }
-
-    for (var n = 0; n < result.notes.length; n++) {
-      html += '<p class="result-note">' + escapeHtml(result.notes[n]) + '</p>';
-    }
-
-    html += '  </div>';
-    html += '</div>';
-
-    document.getElementById('eligibilityResultCard').innerHTML = html;
-  }
-
-  document.getElementById('checkAgainBtn').addEventListener('click', resetEligibilityView);
-
-  function resetEligibilityView() {
-    eligibilityForm.reset();
-    eligibilityError.hidden = true;
-    eligibilityFormPanel.hidden = false;
-    eligibilityResultPanel.hidden = true;
-  }
-
-  // Minimal HTML-escaping helper since some strings are rendered via innerHTML.
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-
-  /* ==========================================================================
-     ENROLLMENT WIZARD
-     ========================================================================== */
-  var wizardOptionsList = document.getElementById('wizardOptionsList');
-  var enrollmentChoicePanel = document.getElementById('enrollmentChoicePanel');
-  var enrollmentChecklistPanel = document.getElementById('enrollmentChecklistPanel');
-  var currentChecklistKey = null;
-
-  // Build the 4 wizard option buttons from CHECKLIST_DATA so the choice
-  // screen and the checklist screen always stay in sync with one data source.
-  (function renderWizardOptions() {
-    var order = ['new_enrollment', 'add_family_member', 'newborn_enrollment', 'update_details'];
-    var html = '';
-    for (var i = 0; i < order.length; i++) {
-      var key = order[i];
-      var item = CHECKLIST_DATA[key];
-      html += '<button type="button" class="wizard-option" data-checklist="' + key + '">';
-      html += '  <div class="wizard-option-title">' + escapeHtml(item.title) + '</div>';
-      html += '  <div class="wizard-option-desc">' + escapeHtml(item.description) + '</div>';
-      html += '</button>';
-    }
-    wizardOptionsList.innerHTML = html;
-  })();
-
-  wizardOptionsList.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-checklist]');
-    if (!btn) return;
-    showChecklist(btn.getAttribute('data-checklist'));
-  });
-
-  function showChecklist(key) {
-    currentChecklistKey = key;
-    var data = CHECKLIST_DATA[key];
-    if (!data) return;
-
-    document.getElementById('checklistHeading').textContent = data.title + ' — Documents to Carry';
-
-    var itemsHtml = '';
-    for (var i = 0; i < data.items.length; i++) {
-      itemsHtml += '<li class="doc-item">';
-      itemsHtml += '<svg class="bullet" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#138808" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#138808" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      itemsHtml += '<span>' + escapeHtml(data.items[i]) + '</span>';
-      itemsHtml += '</li>';
-    }
-    document.getElementById('checklistItems').innerHTML = itemsHtml;
-
-    enrollmentChoicePanel.hidden = true;
-    enrollmentChecklistPanel.hidden = false;
-  }
-
-  document.getElementById('chooseDifferentBtn').addEventListener('click', resetEnrollmentView);
-
-  function resetEnrollmentView() {
-    enrollmentChoicePanel.hidden = false;
-    enrollmentChecklistPanel.hidden = true;
-    currentChecklistKey = null;
-  }
-
-  // "Download Checklist" — generates a plain-text file client-side, no server needed.
-  document.getElementById('downloadChecklistBtn').addEventListener('click', function () {
-    if (!currentChecklistKey) return;
-    var data = CHECKLIST_DATA[currentChecklistKey];
-
-    var lines = [];
-    lines.push(data.title + ' — Documents to Carry');
-    lines.push('Ayushman Sahayak (unofficial PMJAY / MJPJAY patient guide)');
-    lines.push('');
-    for (var i = 0; i < data.items.length; i++) {
-      lines.push((i + 1) + '. ' + data.items[i]);
-    }
-    lines.push('');
-    lines.push('Please confirm final document requirements with your hospital\u2019s Ayushman Mitra desk.');
-
-    var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = data.title.replace(/\s+/g, '_') + '_Checklist.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
-
-
-  /* ==========================================================================
-     VISIT READINESS
-     ========================================================================== */
-  var readinessItemsList = document.getElementById('readinessItemsList');
-  var readinessStatus = document.getElementById('readinessStatus');
-  var readinessMissingList = document.getElementById('readinessMissingList');
-
-  (function renderReadinessItems() {
-    var html = '';
-    for (var i = 0; i < READINESS_ITEMS.length; i++) {
-      var item = READINESS_ITEMS[i];
-      html += '<div class="readiness-item">';
-      html += '  <input type="checkbox" id="ready-' + item.id + '" data-label="' + escapeHtml(item.label) + '">';
-      html += '  <label for="ready-' + item.id + '">' + escapeHtml(item.label) + '</label>';
-      html += '</div>';
-    }
-    readinessItemsList.innerHTML = html;
-  })();
-
-  readinessItemsList.addEventListener('change', updateReadinessStatus);
-
-  function updateReadinessStatus() {
-    var checkboxes = readinessItemsList.querySelectorAll('input[type="checkbox"]');
-    var missing = [];
-    checkboxes.forEach(function (cb) {
-      if (!cb.checked) missing.push(cb.getAttribute('data-label'));
-    });
+  if (answers.hasAyushmanCard === 'yes') {
+    // Rule 1: an issued Ayushman Card is the strongest signal of eligibility.
+    status = 'eligible';
+  } else {
+    // Rule 2: no card yet — are the base documents needed to make one in place?
+    if (answers.hasAadhaar !== 'yes') missing.push('aadhaar');
+    if (answers.hasRationCard !== 'yes') missing.push('ration');
 
     if (missing.length === 0) {
-      readinessStatus.className = 'readiness-status ready';
-      readinessStatus.innerHTML = '🟢 Ready for Visit — you have everything you need.';
+      status = 'missing';          // has base documents, just needs the card made
+      missing.push('ayushman');
     } else {
-      readinessStatus.className = 'readiness-status not-ready';
-      var html = '🟠 Missing Items<ul class="missing-list" id="readinessMissingList">';
-      for (var i = 0; i < missing.length; i++) {
-        html += '<li>' + escapeHtml(missing[i]) + '</li>';
-      }
-      html += '</ul>';
-      readinessStatus.innerHTML = html;
+      status = 'not_eligible';     // missing a foundational document
     }
   }
 
-  // Initialise the status banner on load (everything unchecked = not ready).
-  updateReadinessStatus();
+  // Non-blocking advisory notes, shown alongside any status.
+  if (answers.allFamilyEnrolled === 'no' || answers.allFamilyEnrolled === 'not_sure') notes.push('family');
+  if (answers.ageBand === '70_plus') notes.push('vayVandana');
 
+  return { status: status, missing: missing, notes: notes };
+}
+
+/*
+  ---------------------------------------------------------------------------
+  SUPABASE INTEGRATION NOTES (for future iterations — not required now)
+  ---------------------------------------------------------------------------
+  1. Add the Supabase JS client via a <script type="module"> tag or bundler.
+  2. Initialise once:
+       const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  3. Replace CHECKLIST_DATA with an async loader, e.g.:
+       const { data } = await supabase.from('document_checklists').select('*');
+     and shape it to match CHECKLIST_DATA (item text = a key into T, or add
+     en/hi/mr columns and adapt the t() helper).
+  4. Replace evaluateEligibility()'s body with a call to a Supabase Edge
+     Function while keeping the same signature and return shape.
+  5. Visit-readiness ticks could be saved per patient if "resume later" is needed.
+  ---------------------------------------------------------------------------
+*/
+
+
+/* ============================================================================
+   4. APP STATE & HELPERS
+   ============================================================================ */
+var state = {
+  lang: 'en',
+  view: { screen: 'home' },
+  answers: {},
+  ready: {},
+  speakText: '',
+  busy: false
+};
+
+var mainEl = document.getElementById('main');
+var footEl = document.getElementById('foot');
+var backBtn = document.getElementById('backBtn');
+
+function t(key, vars) {
+  var s = T[state.lang][key];
+  if (s == null) s = T.en[key];
+  if (s == null) return key;
+  if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function art(icon, tint, cls) {
+  return '<span class="art ' + (tint || '') + ' ' + (cls || '') + '">' + ICON[icon] + '</span>';
+}
+
+var storage = {
+  get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+};
+
+
+/* ============================================================================
+   5. READ ALOUD (uses the phone's built-in voice; hidden if not supported)
+   ============================================================================ */
+var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+var voices = [];
+var speaking = false;
+function loadVoices() { voices = canSpeak ? window.speechSynthesis.getVoices() : []; }
+if (canSpeak) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+function pickVoice(langCode) {
+  var base = langCode.slice(0, 2);
+  for (var i = 0; i < voices.length; i++) if (voices[i].lang.replace('_', '-') === langCode) return voices[i];
+  for (var j = 0; j < voices.length; j++) if (voices[j].lang.slice(0, 2) === base) return voices[j];
+  return null;
+}
+function stopSpeech() {
+  if (canSpeak) window.speechSynthesis.cancel();
+  speaking = false;
+  updateListenButtons();
+}
+function speak(text) {
+  if (!canSpeak || !text) return;
+  window.speechSynthesis.cancel();
+  var code = LANG_INFO[state.lang].speech;
+  var voice = pickVoice(code);
+  // Many phones have no Marathi voice; a Hindi voice reads Devanagari well enough.
+  if (!voice && state.lang === 'mr') { voice = pickVoice('hi-IN'); code = 'hi-IN'; }
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = voice ? voice.lang : code;
+  if (voice) u.voice = voice;
+  u.rate = 0.9;
+  u.onend = u.onerror = function () { speaking = false; updateListenButtons(); };
+  speaking = true;
+  updateListenButtons();
+  window.speechSynthesis.speak(u);
+}
+function listenButton() {
+  if (!canSpeak) return '';
+  return '<div class="listen-wrap"><button type="button" class="listen" data-act="listen" aria-pressed="false">' +
+    ICON.speaker + '<span>' + t('listen') + '</span></button></div>';
+}
+function updateListenButtons() {
+  var btns = document.querySelectorAll('.listen');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute('aria-pressed', speaking ? 'true' : 'false');
+    btns[i].innerHTML = (speaking ? ICON.stopIc : ICON.speaker) + '<span>' + t(speaking ? 'stop' : 'listen') + '</span>';
+  }
+}
+
+
+/* ============================================================================
+   6. SCREENS
+   ============================================================================ */
+
+// ---- Language picker (first visit only) --------------------------------------
+function screenLang() {
+  var html = '<div class="lang-screen">' + art('language', 'tint-blue') +
+    '<h1 class="h1" tabindex="-1">Choose your language</h1>' +
+    '<p class="alt" lang="hi">अपनी भाषा चुनें</p><p class="alt" lang="mr">तुमची भाषा निवडा</p>' +
+    '<div class="lang-list">';
+  ['en', 'hi', 'mr'].forEach(function (code) {
+    var L = LANG_INFO[code];
+    html += '<button type="button" class="lang-btn" data-act="pickLang" data-lang="' + code + '" lang="' + code + '">' +
+      '<span class="glyph" style="background:' + L.color + '">' + L.glyph + '</span>' +
+      '<span><span class="nm">' + L.name + '</span>' + (code !== 'en' ? '<span class="en">' + L.en + '</span>' : '') + '</span></button>';
+  });
+  return html + '</div></div>';
+}
+
+// ---- Home -------------------------------------------------------------------
+function screenHome() {
+  function card(to, icon, color, title, sub) {
+    return '<button type="button" class="big-card c-' + color + '" data-act="start" data-to="' + to + '">' +
+      art(icon, 'tint-' + color) +
+      '<span class="txt"><span class="t">' + title + '</span><span class="s">' + sub + '</span></span>' +
+      '<span class="go">' + ICON.next + '</span></button>';
+  }
+  var html = '<p class="hello">' + t('hello') + '</p>' +
+    '<h1 class="h1" tabindex="-1" style="margin-bottom:18px">' + t('homeTitle') + '</h1>' +
+    card('elig', 'shield', 'blue', t('card1'), t('card1s')) +
+    card('enroll', 'newCard', 'green', t('card2'), t('card2s')) +
+    card('ready', 'bag', 'saffron', t('card3'), t('card3s'));
+
+  html += '<section class="help-box"><h2>' + ICON.call + t('helpTitle') + '</h2>';
+  HELPLINES.forEach(function (h) {
+    html += '<a class="call-row" href="tel:' + h.main + '">' +
+      '<span class="ic">' + ICON.call + '</span>' +
+      '<span><span class="num">' + h.main + '</span><span class="lbl">' + t(h.label) + ' · ' + t('or') + ' ' + h.alt + '</span></span>' +
+      '<span class="pill">' + t('call') + '</span></a>';
+  });
+  html += '</section>';
+  html += '<div class="note">' + art('info') + '<span>' + t('homeNote') + '</span></div>';
+  state.speakText = '';
+  return html;
+}
+
+// ---- Eligibility: one question per screen ------------------------------------
+function screenQuestion(step) {
+  var q = QUESTIONS[step];
+  var total = QUESTIONS.length;
+  var chosen = state.answers[q.key];
+  var html = '<div class="progress" aria-hidden="true">';
+  for (var i = 0; i < total; i++) html += '<i class="' + (i < step ? 'done' : i === step ? 'now' : '') + '"></i>';
+  html += '</div><p class="step-label">' + t('qOf', { n: step + 1, t: total }) + '</p>';
+
+  if (q.icon) html += art(q.icon, q.tint, 'q-art');
+  html += '<h1 class="q-text" tabindex="-1">' + t('q_' + q.key) + '</h1>';
+  if (q.hint) html += '<p class="q-hint">' + t('h_' + q.key) + '</p>';
+  html += listenButton();
+
+  var spoken = [t('q_' + q.key)];
+  if (q.hint) spoken.push(t('h_' + q.key));
+
+  if (q.type === 'age') {
+    html += '<div class="answers cols-2" role="group" aria-label="' + esc(t('q_' + q.key)) + '">';
+    AGE_OPTIONS.forEach(function (o) {
+      html += '<button type="button" class="ans age-tile' + (chosen === o.val ? ' sel' : '') + '" data-act="answer" data-key="' + q.key + '" data-val="' + o.val + '" aria-pressed="' + (chosen === o.val) + '">' +
+        art(o.icon, o.tint) + '<span class="range">' + o.range + '</span><span class="lbl">' + t('age_' + o.val) + '</span></button>';
+      spoken.push(o.range.replace('–', ' - ') + ', ' + t('age_' + o.val));
+    });
+  } else {
+    var opts = [{ val: 'yes', cls: 'yes', icon: 'yes', label: t('yes') }, { val: 'no', cls: 'no', icon: 'no', label: t('no') }];
+    if (q.type === 'ynu') opts.push({ val: 'not_sure', cls: 'unsure', icon: 'unsure', label: t('notSure') });
+    html += '<div class="answers cols-' + opts.length + '" role="group" aria-label="' + esc(t('q_' + q.key)) + '">';
+    opts.forEach(function (o) {
+      html += '<button type="button" class="ans ' + o.cls + (chosen === o.val ? ' sel' : '') + '" data-act="answer" data-key="' + q.key + '" data-val="' + o.val + '" aria-pressed="' + (chosen === o.val) + '">' +
+        ICON[o.icon] + '<span>' + o.label + '</span></button>';
+      spoken.push(o.label);
+    });
+  }
+  html += '</div>';
+  state.speakText = spoken.join('. ');
+  return html;
+}
+
+// ---- Eligibility result --------------------------------------------------------
+function screenResult() {
+  var r = evaluateEligibility(state.answers);
+  var hero = { eligible: ['ok', 'yes'], missing: ['warn', 'clock'], not_eligible: ['stop', 'alert'] }[r.status];
+  var spoken = [t('res_' + r.status + '_t'), t('res_' + r.status + '_s')];
+
+  var html = '<div class="hero ' + hero[0] + '">' + ICON[hero[1]] +
+    '<h1 class="h1" tabindex="-1">' + t('res_' + r.status + '_t') + '</h1>' +
+    '<p>' + t('res_' + r.status + '_s') + '</p></div>';
+  html += listenButton();
+
+  // What is missing, and where to get it
+  if (r.missing.length) {
+    var needIcon = { aadhaar: ['aadhaar', 'tint-blue'], ration: ['ration', 'tint-saffron'], ayushman: ['ayushman', 'tint-green'] };
+    html += '<h2 class="section-title">' + ICON.list + t('youNeed') + '</h2>';
+    r.missing.forEach(function (m) {
+      html += '<div class="row-card need">' + art(needIcon[m][0], needIcon[m][1]) +
+        '<span><b>' + t('need_' + m) + '</b><small>' + t('need_' + m + '_w') + '</small></span></div>';
+      spoken.push(t('need_' + m) + '. ' + t('need_' + m + '_w'));
+    });
+  }
+
+  // Next steps, as a numbered picture timeline
+  var steps;
+  if (r.status === 'eligible') {
+    steps = [['ayushman', 'tint-green', 'st_el_1'], ['desk', 'tint-blue', 'st_el_2'], ['yes', 'tint-green', 'st_el_3']];
+  } else if (r.status === 'missing') {
+    steps = [['aadhaar', 'tint-blue', 'st_mi_1'], ['hospital', 'tint-blue', 'st_mi_2'], ['ayushman', 'tint-green', 'st_mi_3']];
+  } else {
+    steps = r.missing.map(function (m) { return ['office', 'tint-green', 'st_ne_' + m]; });
+    steps.push(['refresh', 'tint-blue', 'st_ne_last']);
+  }
+  html += '<h2 class="section-title">' + ICON.pin + t('nextSteps') + '</h2><ol class="steps">';
+  steps.forEach(function (s, i) {
+    html += '<li class="step"><span class="step-num">' + (i + 1) + '</span><div class="step-body">' + art(s[0], s[1]) + '<p>' + t(s[2]) + '</p></div></li>';
+    spoken.push((i + 1) + '. ' + t(s[2]));
+  });
+  html += '</ol>';
+
+  // Advisory notes
+  if (r.notes.length) {
+    html += '<h2 class="section-title">' + ICON.idea + t('goodToKnow') + '</h2>';
+    r.notes.forEach(function (n) {
+      html += '<div class="note warm">' + art(n === 'family' ? 'family' : 'elder') + '<span>' + t('note_' + n) + '</span></div>';
+      spoken.push(t('note_' + n));
+    });
+  }
+  html += '<div class="note">' + art('info') + '<span>' + t('finalNote') + '</span></div>';
+
+  html += '<div class="btn-row">' +
+    '<button type="button" class="btn btn-primary" data-act="goHome">' + ICON.home + t('home') + '</button>' +
+    '<button type="button" class="btn btn-outline" data-act="restart">' + ICON.redo + t('startAgain') + '</button></div>';
+
+  state.speakText = spoken.join('. ');
+  return html;
+}
+
+// ---- Enrollment: choose what to do ------------------------------------------
+function screenEnroll() {
+  var html = '<h1 class="h1" tabindex="-1">' + t('enrollTitle') + '</h1><p class="lead">' + t('enrollSub') + '</p><div class="tiles">';
+  CHECKLIST_ORDER.forEach(function (key) {
+    var d = CHECKLIST_DATA[key];
+    html += '<button type="button" class="tile" data-act="pick" data-key="' + key + '">' + art(d.icon, d.tint) +
+      '<b>' + t('opt_' + key) + '</b><small>' + t('opt_' + key + '_d') + '</small></button>';
+  });
+  state.speakText = '';
+  return html + '</div>';
+}
+
+// ---- Enrollment: document checklist ------------------------------------------
+function checklistText(key) {
+  var d = CHECKLIST_DATA[key];
+  var lines = [t('opt_' + key) + ' — ' + t('fileTitle'), t('appName') + ' (PMJAY / MJPJAY)', ''];
+  d.items.forEach(function (it, i) { lines.push((i + 1) + '. ' + t(it.text)); });
+  lines.push('', t('whereToGo') + ': ' + t('where_desk') + ' / ' + t('where_csc'), '', t('confirmNote'));
+  return lines.join('\n');
+}
+function screenChecklist(key) {
+  var d = CHECKLIST_DATA[key];
+  if (!d) return screenEnroll();
+  var spoken = [t('opt_' + key), t('carryDocs', { n: d.items.length })];
+
+  var html = '<div class="check-head">' + art(d.icon, d.tint) + '<h1 class="h1" tabindex="-1" style="margin:0">' + t('opt_' + key) + '</h1></div>';
+  html += listenButton();
+  html += '<h2 class="section-title" style="margin-top:4px">' + ICON.list + t('carryDocs', { n: d.items.length }) + '</h2><ol class="doc-list">';
+  d.items.forEach(function (it, i) {
+    html += '<li class="row-card"><span class="idx">' + (i + 1) + '</span>' + art(it.icon, 'tint-blue') + '<b>' + t(it.text) + '</b></li>';
+    spoken.push((i + 1) + '. ' + t(it.text));
+  });
+  html += '</ol>';
+
+  html += '<h2 class="section-title">' + ICON.pin + t('whereToGo') + '</h2><div class="tiles">' +
+    '<div class="tile small">' + art('desk', 'tint-blue') + '<b>' + t('where_desk') + '</b></div>' +
+    '<div class="tile small">' + art('office', 'tint-green') + '<b>' + t('where_csc') + '</b></div></div>';
+  spoken.push(t('whereToGo') + ': ' + t('where_desk') + ', ' + t('or') + ' ' + t('where_csc'));
+
+  html += '<div class="note">' + art('info') + '<span>' + t('confirmNote') + '</span></div>';
+  html += '<div class="btn-row">' +
+    '<a class="btn btn-green" href="https://wa.me/?text=' + encodeURIComponent(checklistText(key)) + '" target="_blank" rel="noopener">' + ICON.chat + t('shareWa') + '</a>' +
+    '<button type="button" class="btn btn-outline" data-act="download">' + ICON.download + t('saveList') + '</button>' +
+    '</div><button type="button" class="link-btn" data-act="back">' + t('chooseOther') + '</button>';
+
+  state.speakText = spoken.join('. ');
+  return html;
+}
+
+// ---- Visit readiness -----------------------------------------------------------
+function screenReady() {
+  var total = READINESS_ITEMS.length;
+  var done = READINESS_ITEMS.filter(function (it) { return state.ready[it.id]; }).length;
+  var html = '<h1 class="h1" tabindex="-1">' + t('readyTitle') + '</h1><p class="lead">' + t('readySub') + '</p>';
+
+  if (done === total) {
+    html += '<div class="all-ready" role="status">' + ICON.yes + '<b>' + t('allReady') + '</b></div>';
+  }
+  html += '<div class="meter" aria-hidden="true"><span style="width:' + Math.round(done / total * 100) + '%"></span></div>' +
+    '<p class="meter-label" role="status"><span>' + t('readyCount', { n: done, t: total }) + '</span>' +
+    (done < total ? '<span>' + t('readyLeft', { n: total - done }) + '</span>' : '') + '</p>';
+
+  html += '<div class="tiles">';
+  READINESS_ITEMS.forEach(function (it) {
+    var on = !!state.ready[it.id];
+    html += '<button type="button" class="tile" data-act="toggle" data-id="' + it.id + '" aria-pressed="' + on + '">' +
+      '<span class="tick">' + ICON.tick + '</span>' + art(it.icon, it.tint) +
+      '<b>' + t('rd_' + it.id) + '</b>' + (it.hint ? '<small>' + t('rd_' + it.id + '_h') + '</small>' : '') + '</button>';
+  });
+  html += '</div>';
+  if (done > 0) html += '<button type="button" class="link-btn" data-act="clearReady">' + t('clearAll') + '</button>';
+
+  state.speakText = '';
+  return html;
+}
+
+
+/* ============================================================================
+   7. NAVIGATION
+   ----------------------------------------------------------------------------
+   Every screen change is added to the browser history, so the phone's own
+   Back button works the way people expect.
+   ============================================================================ */
+function render(opts) {
+  opts = opts || {};
+  var v = state.view;
+  var html;
+  switch (v.screen) {
+    case 'lang':      html = screenLang(); break;
+    case 'question':  html = screenQuestion(v.step || 0); break;
+    case 'result':    html = screenResult(); break;
+    case 'enroll':    html = screenEnroll(); break;
+    case 'checklist': html = screenChecklist(v.key); break;
+    case 'ready':     html = screenReady(); break;
+    default:          html = screenHome();
+  }
+  mainEl.innerHTML = '<div class="screen">' + html + '</div>';
+  footEl.textContent = t('footer');
+
+  document.documentElement.lang = state.lang;
+  document.getElementById('brandName').textContent = t('appName');
+  backBtn.hidden = (v.screen === 'home' || v.screen === 'lang');
+  backBtn.parentNode.classList.toggle('has-back', !backBtn.hidden);
+  backBtn.setAttribute('aria-label', t('back'));
+  var langBtns = document.querySelectorAll('.lang-switch button');
+  for (var i = 0; i < langBtns.length; i++) {
+    langBtns[i].setAttribute('aria-pressed', langBtns[i].getAttribute('data-lang') === state.lang ? 'true' : 'false');
+  }
+
+  if (!opts.keepPosition) {
+    window.scrollTo(0, 0);
+    var h = mainEl.querySelector('[tabindex="-1"]');
+    if (h && opts.focus !== false) h.focus({ preventScroll: true });
+  }
+}
+
+function go(view, replace) {
+  stopSpeech();
+  state.view = view;
+  try {
+    if (replace) history.replaceState(view, ''); else history.pushState(view, '');
+  } catch (e) { /* history not available — screens still work */ }
+  render();
+}
+
+window.addEventListener('popstate', function (e) {
+  stopSpeech();
+  state.view = (e.state && e.state.screen) ? e.state : { screen: 'home' };
+  if (state.view.screen === 'result' && !allAnswered()) state.view = { screen: 'question', step: firstUnanswered() };
+  render();
+});
+
+function allAnswered() { return firstUnanswered() === -1; }
+function firstUnanswered() {
+  for (var i = 0; i < QUESTIONS.length; i++) if (!state.answers[QUESTIONS[i].key]) return i;
+  return -1;
+}
+
+function setLang(code) {
+  if (!T[code]) return;
+  state.lang = code;
+  storage.set('ayushman_lang', code);
+}
+
+
+/* ============================================================================
+   8. TAPS
+   ============================================================================ */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+
+  switch (act) {
+    case 'back':
+      stopSpeech();
+      history.back();
+      break;
+
+    case 'goHome':
+      go({ screen: 'home' });
+      break;
+
+    case 'lang':
+      stopSpeech();
+      setLang(el.getAttribute('data-lang'));
+      render({ keepPosition: true });
+      break;
+
+    case 'pickLang':
+      setLang(el.getAttribute('data-lang'));
+      go({ screen: 'home' }, true);
+      break;
+
+    case 'start':
+      var to = el.getAttribute('data-to');
+      if (to === 'elig') { state.answers = {}; go({ screen: 'question', step: 0 }); }
+      else if (to === 'enroll') go({ screen: 'enroll' });
+      else go({ screen: 'ready' });
+      break;
+
+    case 'answer':
+      if (state.busy) return;
+      state.busy = true;
+      state.answers[el.getAttribute('data-key')] = el.getAttribute('data-val');
+      // Show the selection briefly, then move on automatically.
+      var group = el.parentNode.querySelectorAll('.ans');
+      for (var i = 0; i < group.length; i++) { group[i].classList.remove('sel'); group[i].setAttribute('aria-pressed', 'false'); }
+      el.classList.add('sel'); el.setAttribute('aria-pressed', 'true');
+      setTimeout(function () {
+        state.busy = false;
+        var step = state.view.step || 0;
+        if (step < QUESTIONS.length - 1) go({ screen: 'question', step: step + 1 });
+        else go({ screen: 'result' });
+      }, 320);
+      break;
+
+    case 'restart':
+      state.answers = {};
+      go({ screen: 'question', step: 0 });
+      break;
+
+    case 'pick':
+      go({ screen: 'checklist', key: el.getAttribute('data-key') });
+      break;
+
+    case 'download':
+      var key = state.view.key;
+      if (!CHECKLIST_DATA[key]) return;
+      // '﻿' makes Hindi/Marathi text open correctly in more phone apps.
+      var blob = new Blob(['﻿' + checklistText(key)], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ayushman_Checklist_' + key + '_' + state.lang + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      break;
+
+    case 'toggle':
+      var id = el.getAttribute('data-id');
+      state.ready[id] = !state.ready[id];
+      render({ keepPosition: true });
+      var again = mainEl.querySelector('[data-id="' + id + '"]');
+      if (again) again.focus({ preventScroll: true });
+      break;
+
+    case 'clearReady':
+      state.ready = {};
+      render({ keepPosition: true });
+      break;
+
+    case 'listen':
+      if (speaking) stopSpeech(); else speak(state.speakText);
+      break;
+  }
+});
+
+
+/* ============================================================================
+   9. START-UP: loading screen → language (first visit) → home
+   ============================================================================ */
+backBtn.innerHTML = ICON.back;
+document.getElementById('brandMark').innerHTML = ICON.brand;
+
+var savedLang = storage.get('ayushman_lang');
+if (savedLang && T[savedLang]) {
+  state.lang = savedLang;
+  go({ screen: 'home' }, true);
+} else {
+  go({ screen: 'lang' }, true);
+}
+
+(function hideSplash() {
+  var splash = document.getElementById('splash');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function () {
+    splash.classList.add('is-hiding');
+    setTimeout(function () {
+      splash.parentNode && splash.parentNode.removeChild(splash);
+      var h = mainEl.querySelector('[tabindex="-1"]');
+      if (h) h.focus({ preventScroll: true });
+    }, 480);
+  }, reduce ? 1200 : 2400);
+})();
 </script>
 </body>
 </html>
